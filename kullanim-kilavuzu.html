@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DostCari Muhasebe — Kullanım Kılavuzu</title>
+<style>
+:root{
+  --lacivert:#16213E; --lacivert-koyu:#0D1526; --altin:#E8A33D; --altin-koyu:#C6852A;
+  --mavi:#3E6DE8; --yesil:#2E9E6D; --kirmizi:#D64545; --mor:#8E44AD;
+  --bg:#F3F5F8; --kart:#FFFFFF; --metin:#1B2233; --soluk:#5B6475; --cizgi:#E4E8EE;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--metin);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:var(--mavi)}
+
+/* ---------- Üst çubuk ---------- */
+.ust{position:sticky;top:0;z-index:50;background:var(--lacivert);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.ust-ic{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.marka{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap}
+.marka .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--altin),var(--altin-koyu));display:grid;place-items:center;font-size:18px}
+.marka small{display:block;font-weight:500;opacity:.7;font-size:.7rem;margin-top:-3px}
+.menu{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{color:#cdd6ee;text-decoration:none;font-size:.82rem;padding:7px 11px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.menu a:hover{background:rgba(255,255,255,.08)}
+.menu a.aktif{background:var(--altin);color:var(--lacivert);font-weight:800}
+.yazdir{background:var(--altin);color:var(--lacivert);border:0;font-weight:800;padding:9px 14px;border-radius:10px;cursor:pointer;font-size:.85rem;white-space:nowrap}
+.yazdir:hover{background:#f2b35a}
+
+/* ---------- Kapak ---------- */
+.kapak{background:radial-gradient(1200px 400px at 85% -10%,rgba(232,163,61,.35),transparent 60%),linear-gradient(135deg,var(--lacivert-koyu),var(--lacivert) 60%,#233a73);color:#fff;padding:54px 16px 70px}
+.kapak-ic{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.kapak h1{font-size:2.4rem;line-height:1.15;margin:0 0 12px}
+.kapak h1 span{color:var(--altin)}
+.kapak p{font-size:1.05rem;color:#d5dcf2;max-width:560px;margin:0 0 18px}
+.rozetler{display:flex;flex-wrap:wrap;gap:8px}
+.rozet{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:.8rem}
+.kapak-gorsel{display:flex;justify-content:center}
+
+/* ---------- Genel yerleşim ---------- */
+main{max-width:1180px;margin:-34px auto 0;padding:0 16px 60px;position:relative}
+.kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;box-shadow:0 8px 28px -14px rgba(16,24,40,.25);padding:24px}
+.icindekiler h2{margin:0 0 4px;font-size:1.25rem}
+.icindekiler p{margin:0 0 16px;color:var(--soluk)}
+.ic-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ic-oge{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--metin);border:1px solid var(--cizgi);border-radius:14px;padding:12px;background:#fbfcfe}
+.ic-oge:hover{border-color:var(--altin);box-shadow:0 4px 14px -8px rgba(198,133,42,.6)}
+.ic-no{flex:0 0 38px;height:38px;border-radius:12px;background:var(--lacivert);color:var(--altin);font-weight:800;display:grid;place-items:center}
+.ic-oge b{display:block;font-size:.92rem;line-height:1.3}
+.ic-oge small{color:var(--soluk)}
+
+section.bolum{margin-top:34px}
+.bolum-baslik{display:flex;align-items:center;gap:14px;margin:0 0 6px}
+.bolum-no{flex:0 0 46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--altin),var(--altin-koyu));color:var(--lacivert);font-size:1.35rem;font-weight:900;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(198,133,42,.8)}
+.bolum-baslik h2{margin:0;font-size:1.55rem;line-height:1.25;color:var(--lacivert)}
+.giris{color:var(--soluk);margin:0 0 18px;max-width:880px}
+
+.adim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start;padding:22px 0;border-top:1px dashed var(--cizgi)}
+.adim:first-of-type{border-top:0}
+.adim.ters{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.adim.ters .gorsel{order:2}
+.adim h3{margin:0 0 8px;font-size:1.12rem;color:var(--lacivert)}
+.adim h3 .k{display:inline-block;background:var(--lacivert);color:var(--altin);border-radius:8px;padding:1px 9px;margin-right:8px;font-size:.85rem}
+.adim ol.liste{margin:8px 0 0;padding:0;list-style:none;counter-reset:s}
+.adim ol.liste li{counter-increment:s;position:relative;padding:6px 0 6px 38px;border-bottom:1px solid #f0f2f6}
+.adim ol.liste li::before{content:counter(s);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--altin);color:var(--lacivert);font-weight:800;font-size:.85rem;display:grid;place-items:center}
+.gorsel{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+
+.not{border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:.92rem;display:flex;gap:10px}
+.not::before{font-size:1.15rem;line-height:1.3}
+.not.ipucu{background:#EAF6F0;border:1px solid #bfe3d1}.not.ipucu::before{content:"💡"}
+.not.uyari{background:#FFF4DC;border:1px solid #f1d79a}.not.uyari::before{content:"⚠️"}
+.not.onemli{background:#FDECEC;border:1px solid #f3c1c1}.not.onemli::before{content:"🔒"}
+.not div{flex:1}
+.tablo{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
+.tablo th{background:var(--lacivert);color:#fff;text-align:left;padding:8px 10px}
+.tablo td{padding:8px 10px;border-bottom:1px solid var(--cizgi);vertical-align:top}
+.tablo tr:nth-child(even) td{background:#f8f9fc}
+.chip{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:700}
+.chip.k{background:#FDECEC;color:var(--kirmizi)}.chip.y{background:#E5F5EC;color:var(--yesil)}.chip.m{background:#E6EDFD;color:var(--mavi)}
+
+/* ================= TELEFON ÇİZİMİ ================= */
+.telefon{width:262px;flex:0 0 auto}
+.telefon .cerceve{position:relative;width:262px;height:528px;border-radius:36px;background:var(--lacivert-koyu);padding:8px;box-shadow:0 18px 36px -14px rgba(13,21,38,.55),inset 0 0 0 2px #2c3a60}
+.telefon .cerceve::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:62px;height:6px;border-radius:6px;background:#2c3a60;z-index:5}
+.ekran{position:relative;width:100%;height:100%;border-radius:29px;background:var(--bg);overflow:hidden;font-size:10px;line-height:1.35;color:var(--metin);display:flex;flex-direction:column}
+.telefon figcaption{text-align:center;font-size:.8rem;color:var(--soluk);margin-top:10px;font-weight:600}
+.durum{height:20px;flex:0 0 20px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px 2px;font-size:8px;color:#fff;background:var(--lacivert)}
+.baslik{flex:0 0 36px;background:var(--lacivert);color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;font-weight:700;font-size:12px}
+.geri{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px}
+.baslik .sag{margin-left:auto;width:22px;height:22px;border-radius:7px;background:var(--altin);color:var(--lacivert);display:grid;place-items:center;font-weight:900;font-size:14px}
+.govde{flex:1;overflow:hidden;padding:9px 9px 6px;position:relative}
+.alt-nav{flex:0 0 40px;background:#fff;border-top:1px solid var(--cizgi);display:flex;justify-content:space-around;align-items:center;font-size:7.5px;color:var(--soluk);position:relative}
+.alt-nav div{text-align:center}.alt-nav i{display:block;font-style:normal;font-size:12px}
+.alt-nav .on{color:var(--mavi);font-weight:700}
+.alt-nav .arti{width:30px;height:30px;border-radius:50%;background:var(--mavi);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;margin-top:-16px;box-shadow:0 4px 10px rgba(62,109,232,.5);border:3px solid #fff}
+
+.m-kart{background:#fff;border:1px solid var(--cizgi);border-radius:10px;padding:7px 8px;margin-bottom:6px}
+.m-lacivert{background:linear-gradient(135deg,#16213E,#0D1526);color:#fff;border-radius:11px;padding:8px 10px;margin-bottom:7px}
+.m-lacivert .e{opacity:.75;font-size:8px}.m-lacivert .d{font-weight:800;font-size:12px}
+.m-satir{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.m-etiket{font-size:8px;color:var(--soluk);font-weight:600;margin:5px 0 2px}
+.m-girdi{background:#fff;border:1px solid #d8dde6;border-radius:7px;padding:5px 7px;color:#8a93a3;font-size:9px;min-height:22px}
+.m-girdi.dolu{color:var(--metin)}
+.m-btn{border-radius:8px;padding:6px 8px;text-align:center;font-weight:700;font-size:9.5px;background:var(--mavi);color:#fff}
+.m-btn.alt{background:#EEF1F5;color:var(--metin);border:1px solid var(--cizgi)}
+.m-btn.altin{background:var(--altin);color:var(--lacivert)}
+.m-btn.kirmizi{background:var(--kirmizi)}
+.m-izgara{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:5px 0 8px}
+.m-izgara div{text-align:center;font-size:7.5px;font-weight:700}
+.m-izgara span{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:10px;font-size:13px;margin-bottom:2px}
+.m-sol{display:inline-block;padding:1px 6px;border-radius:5px;font-size:8px;font-weight:700}
+.m-yesil{color:var(--yesil)}.m-kirmizi{color:var(--kirmizi)}
+.m-baslik2{font-weight:800;font-size:10px;margin:7px 0 4px}
+.m-oge{background:#fff;border:1px solid var(--cizgi);border-radius:9px;padding:6px 8px;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.m-oge b{font-size:9.5px;display:block}.m-oge small{color:var(--soluk);font-size:7.5px}
+.m-avatar{width:22px;height:22px;border-radius:7px;background:var(--mor);color:#fff;display:grid;place-items:center;font-weight:800;font-size:10px;flex:0 0 22px}
+.m-modal-arka{position:absolute;inset:0;background:rgba(13,21,38,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:3}
+.m-modal{background:#fff;border-radius:16px;padding:12px;width:100%;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.m-modal h4{margin:0 0 6px;font-size:11px}
+.m-kod{background:#FFF4DC;border:2px dashed var(--altin);border-radius:10px;text-align:center;font-weight:900;font-size:17px;letter-spacing:.12em;padding:9px;margin:8px 0;color:var(--lacivert)}
+.m-menu{position:absolute;right:10px;background:#fff;border:1px solid var(--cizgi);border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.25);overflow:hidden;z-index:4}
+.m-menu div{padding:6px 14px;font-size:9.5px;font-weight:600;border-bottom:1px solid #f0f2f6}
+.m-sekme{display:flex;gap:4px;margin-bottom:6px}.m-sekme div{flex:1;text-align:center;padding:4px;border-radius:7px;background:#EEF1F5;font-size:8.5px;font-weight:700}.m-sekme .on{background:var(--lacivert);color:#fff}
+.m-kamera{flex:1;background:linear-gradient(160deg,#1c2230,#0b0f18);position:relative;display:grid;place-items:center}
+.m-cerceve{width:78%;height:70px;border:2px solid var(--altin);border-radius:10px;position:relative;display:grid;place-items:center;color:#fff}
+.m-cerceve::before{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;background:#ff4d4d;box-shadow:0 0 8px #ff4d4d}
+.m-barkod{display:flex;gap:2px;height:36px;align-items:stretch}.m-barkod i{display:block;background:#fff;width:2px}.m-barkod i:nth-child(3n){width:3px}.m-barkod i:nth-child(4n){width:1px}
+
+/* ---- numaralı ok işaretleri ---- */
+.pin{position:absolute;z-index:8;width:21px;height:21px;border-radius:50%;background:var(--altin);color:var(--lacivert);font-weight:900;font-size:11px;display:grid;place-items:center;box-shadow:0 0 0 2.5px #fff,0 3px 8px rgba(0,0,0,.45)}
+.pin::after{content:"";position:absolute;background:var(--altin);box-shadow:0 0 0 1px #fff}
+.pin::before{content:"";position:absolute;width:0;height:0;border:5px solid transparent;z-index:1}
+.pin.sol::after{right:100%;top:50%;width:18px;height:3px;transform:translateY(-50%);margin-right:-2px}
+.pin.sol::before{right:calc(100% + 14px);top:50%;transform:translateY(-50%);border-right-color:var(--altin);border-left-width:0}
+.pin.sag::after{left:100%;top:50%;width:18px;height:3px;transform:translateY(-50%);margin-left:-2px}
+.pin.sag::before{left:calc(100% + 14px);top:50%;transform:translateY(-50%);border-left-color:var(--altin);border-right-width:0}
+.pin.ust::after{bottom:100%;left:50%;height:16px;width:3px;transform:translateX(-50%);margin-bottom:-2px}
+.pin.ust::before{bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);border-bottom-color:var(--altin);border-top-width:0}
+.pin.alt::after{top:100%;left:50%;height:16px;width:3px;transform:translateX(-50%);margin-top:-2px}
+.pin.alt::before{top:calc(100% + 12px);left:50%;transform:translateX(-50%);border-top-color:var(--altin);border-bottom-width:0}
+
+/* ---- bilgisayar çizimi ---- */
+.pc{width:100%;max-width:520px}
+.pc-ekran{border:9px solid #1b2745;border-bottom-width:14px;border-radius:14px 14px 4px 4px;background:#fff;overflow:hidden;position:relative;box-shadow:0 18px 36px -14px rgba(13,21,38,.55)}
+.pc-taban{height:12px;background:linear-gradient(#cfd6e4,#aab4c8);border-radius:0 0 18px 18px;margin:0 -22px}
+.pc-bar{background:#E9EDF4;padding:6px 10px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #d6dce8}
+.pc-bar i{width:8px;height:8px;border-radius:50%;background:#c3cad8;display:inline-block}
+.pc-url{flex:1;background:#fff;border:1px solid #d1d8e6;border-radius:999px;padding:3px 12px;font-size:11px;color:#3a4560;font-weight:700}
+.pc-govde{background:var(--bg);min-height:250px;padding:22px;display:grid;place-items:center;position:relative}
+.pc-pin{background:#fff;border:1px solid var(--cizgi);border-radius:16px;padding:18px 22px;width:260px;text-align:center;box-shadow:0 10px 24px -12px rgba(16,24,40,.3)}
+.pc-pin .ikon{font-size:30px}
+.pc-pin b{display:block;margin:4px 0 8px;color:var(--lacivert)}
+.pc-kutular{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.pc-kutular span{width:34px;height:40px;border:1.5px solid #cfd6e4;border-radius:9px;display:grid;place-items:center;font-size:20px;font-weight:800;color:var(--lacivert)}
+.pc-btn{background:var(--mavi);color:#fff;border-radius:9px;padding:8px;font-weight:700;font-size:12px}
+.flow::before{display:none!important}
+.pc .pin{width:24px;height:24px;font-size:12px}
+
+/* ---- SSS / kapanış ---- */
+.sss details{border:1px solid var(--cizgi);border-radius:12px;background:#fff;margin-bottom:8px;padding:2px 14px}
+.sss summary{cursor:pointer;font-weight:700;padding:11px 0;color:var(--lacivert)}
+.sss details[open] summary{border-bottom:1px solid var(--cizgi);margin-bottom:8px}
+.alt-bilgi{margin-top:40px;text-align:center;color:var(--soluk);font-size:.85rem}
+
+/* ================= MOBİL ================= */
+@media (max-width:900px){
+  .kapak-ic{grid-template-columns:1fr}.kapak-gorsel{display:none}.kapak h1{font-size:1.9rem}
+  .adim,.adim.ters{grid-template-columns:1fr;gap:18px}.adim.ters .gorsel{order:0}
+  .marka small{display:none}.yazdir span{display:none}
+}
+@media (max-width:520px){.kart{padding:16px}.bolum-baslik h2{font-size:1.25rem}.ust-ic{gap:8px}}
+
+/* ================= YAZDIR / PDF ================= */
+@page{size:A4;margin:12mm}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  .ust,.yazdir,.menu{display:none!important}
+  .kapak{padding:26px 16px 34px;border-radius:0}
+  main{margin-top:0;padding:0}
+  .kart,.icindekiler{box-shadow:none}
+  section.bolum{break-before:page;margin-top:0}
+  section.bolum.ilk{break-before:auto}
+  .adim,.not,.sss details,.telefon,.pc,.tablo{break-inside:avoid}
+  .bolum-baslik{break-after:avoid}
+  .telefon .cerceve{box-shadow:none}
+  details{display:block}details>*{display:block}
+  details summary::marker{content:""}
+  .sss details>div{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ÜST ÇUBUK ============ -->
+<header class="ust">
+  <div class="ust-ic">
+    <div class="marka"><div class="logo">📒</div><div>DostCari Muhasebe<small>Kullanım Kılavuzu</small></div></div>
+    <nav class="menu" id="menu" aria-label="İçindekiler">
+      <a href="#b1">1 · Kurulum</a>
+      <a href="#b2">2 · Ana Panel</a>
+      <a href="#b3">3 · Cari Hesap</a>
+      <a href="#b4">4 · Stok &amp; Barkod</a>
+      <a href="#b5">5 · Kasa</a>
+      <a href="#b6">6 · PC'den Bağlanma</a>
+      <a href="#b7">7 · Yedek &amp; Rapor</a>
+      <a href="#sss">SSS</a>
+    </nav>
+    <button class="yazdir" onclick="window.print()" title="PDF olarak kaydetmek için yazıcı olarak &quot;PDF olarak kaydet&quot; seçin">🖨️ <span>PDF Olarak İndir / Yazdır</span></button>
+  </div>
+</header>
+
+<!-- ============ KAPAK ============ -->
+<div class="kapak">
+  <div class="kapak-ic">
+    <div>
+      <div class="rozetler" style="margin-bottom:14px"><span class="rozet">📴 İnternetsiz çalışır</span><span class="rozet">🔐 Verileriniz telefonunuzda</span><span class="rozet">💱 Çoklu para birimi</span></div>
+      <h1>DostCari Muhasebe<br><span>Kullanım Kılavuzu</span></h1>
+      <p>Stok, cari hesap, kasa, fatura ve dekont işlemlerinizi tek uygulamadan yönetin. Bu kılavuz, uygulamayı ilk kez açan bir esnaf veya KOBİ sahibinin kimseden yardım almadan her özelliği adım adım öğrenmesi için hazırlandı.</p>
+      <div class="rozetler"><span class="rozet">7 bölüm</span><span class="rozet">Görselli anlatım</span><span class="rozet">Adım adım</span></div>
+    </div>
+    <div class="kapak-gorsel">
+      <div class="telefon"><div class="cerceve"><div class="ekran">
+        <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="govde" style="background:linear-gradient(#f6ecd9,#F3F5F8 40%)">
+          <div class="m-satir" style="margin-bottom:7px"><div><b style="font-size:12px">Merhaba, Ahmet</b><div style="color:var(--soluk);font-size:8px">DostCari Muhasebe</div></div><div class="geri" style="background:#e5e9f1;color:#444">⚙️</div></div>
+          <div class="m-lacivert"><div class="m-satir"><span class="e">Bugünkü Özet</span><span class="e">14 Aralık</span></div>
+            <div class="m-satir" style="margin-top:5px"><div><div class="e">Tahsilat</div><div class="d" style="color:#7ee2b0">1.500 ₺</div></div><div><div class="e">Ödeme</div><div class="d">0 ₺</div></div><div><div class="e">Kasa</div><div class="d">1.500 ₺</div></div></div></div>
+          <div class="m-izgara"><div><span style="background:#EDE9FE">📦</span>Stok</div><div><span style="background:#DBEAFE">👤</span>Cari</div><div><span style="background:#FDE68A">⚡</span>İşlemler</div><div><span style="background:#D1FAE5">💰</span>Kasa</div></div>
+          <div class="m-kart"><div class="m-etiket" style="margin:0">Toplam Alacağımız</div><b style="font-size:13px">32.000,00 ₺</b></div>
+        </div>
+        <div class="alt-nav"><div class="on"><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+      </div></div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ İÇİNDEKİLER ============ -->
+<div class="kart icindekiler" id="icindekiler">
+  <h2>📑 İçindekiler</h2>
+  <p>Bir başlığa dokunarak doğrudan o bölüme gidebilirsiniz. Ekranlardaki <b style="background:var(--altin);color:var(--lacivert);border-radius:50%;padding:0 6px">1</b> numaralı altın işaretler, sağdaki adımlarla eşleşir.</p>
+  <div class="ic-izgara">
+    <a class="ic-oge" href="#b1"><div class="ic-no">1</div><div><b>İlk Kurulum ve Kurtarma Kodu</b><small>Hesap oluşturma, güvenlik</small></div></a>
+    <a class="ic-oge" href="#b2"><div class="ic-no">2</div><div><b>Ana Panel ve Hızlı İşlemler</b><small>Günlük özet, kısayollar, + menüsü</small></div></a>
+    <a class="ic-oge" href="#b3"><div class="ic-no">3</div><div><b>Cari Hesap, Borç/Alacak ve Ekstre</b><small>Tahsilat, fatura, dekont, PDF</small></div></a>
+    <a class="ic-oge" href="#b4"><div class="ic-no">4</div><div><b>Stok Kartı ve Barkod Okuma</b><small>Ürün ekleme, kamera, satış/alış</small></div></a>
+    <a class="ic-oge" href="#b5"><div class="ic-no">5</div><div><b>Kasa, Gelir-Gider, Para Birimleri</b><small>₺ / $ / € ayrı kasa</small></div></a>
+    <a class="ic-oge" href="#b6"><div class="ic-no">6</div><div><b>Bilgisayardan Bağlanma ve PIN</b><small>Aynı Wi-Fi / Hotspot</small></div></a>
+    <a class="ic-oge" href="#b7"><div class="ic-no">7</div><div><b>Yedekleme, Geri Yükleme, Raporlar</b><small>Excel / PDF, otomatik yedek</small></div></a>
+    <a class="ic-oge" href="#sss"><div class="ic-no">?</div><div><b>Sık Sorulan Sorular</b><small>Kısa cevaplar</small></div></a>
+  </div>
+  <div class="not ipucu" style="margin-top:16px"><div><b>Altın kural:</b> Uygulama internetsiz çalışır ve tüm verileriniz <b>yalnızca telefonunuzda</b> durur. Bu yüzden düzenli <b>yedek almak</b> (Bölüm 7) en önemli alışkanlıktır.</div></div>
+</div>
+
+<!-- ============ BÖLÜM 1 ============ -->
+<section class="bolum ilk" id="b1">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">1</div><h2>İlk Kurulum, Yerel Hesap Oluşturma ve Kurtarma Kodu Güvenliği</h2></div>
+    <p class="giris">Uygulamayı ilk açtığınızda bir internet hesabına değil, <b>sadece bu cihaza ait yerel bir hesaba</b> ihtiyacınız vardır. Hesap bilgileriniz telefonunuzdan dışarı çıkmaz.</p>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Hesabınızı oluşturun</h3>
+        <ol class="liste">
+          <li><b>Kullanıcı Adı</b> kutusuna adınızı veya işletme adınızı yazın (en az 2 karakter).</li>
+          <li><b>Şifre</b> belirleyin ve <b>Şifre (Tekrar)</b> kutusuna aynısını yazın.</li>
+          <li><b>Hesap Oluştur</b> düğmesine dokunun.</li>
+        </ol>
+        <div class="not uyari"><div>Şifrenizi e-posta ile sıfırlayamazsınız, çünkü uygulama tamamen çevrimdışı çalışır. Bu yüzden bir sonraki adımdaki <b>kurtarma kodu</b> çok önemlidir.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="govde" style="background:linear-gradient(#f6ecd9,#F3F5F8 45%);padding-top:16px">
+            <div style="text-align:center"><div style="font-size:26px">📱</div><b style="font-size:13px;color:var(--lacivert)">DostCari Muhasebe</b><div style="color:var(--soluk);font-size:8px;margin:2px 10px 8px">Uygulamayı kullanmaya başlamak için bir hesap oluşturun</div></div>
+            <div class="m-etiket">Kullanıcı Adı</div><div class="m-girdi dolu">Ahmet Yılmaz</div>
+            <div style="background:#FFF4DC;border:1px solid #f1d79a;border-radius:7px;padding:5px 6px;font-size:7px;margin-top:6px">⚠️ Hesabınızı oluşturduktan sonra size bir <b>kurtarma kodu</b> vereceğiz…</div>
+            <div class="m-etiket">Şifre</div><div class="m-girdi dolu">••••••</div>
+            <div class="m-etiket">Şifre (Tekrar)</div><div class="m-girdi dolu">••••••</div>
+            <div class="m-btn" style="margin-top:9px;padding:8px">Hesap Oluştur</div>
+            <span class="pin sag" style="left:2px;top:122px;display:none"></span>
+            <span class="pin sol" style="right:5px;top:76px">1</span>
+            <span class="pin sol" style="right:5px;top:143px">2</span>
+            <span class="pin sol" style="right:5px;top:196px">3</span>
+          </div>
+        </div></div><figcaption>Hesap oluşturma ekranı</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="govde" style="background:#dfe3ea">
+            <div class="m-modal-arka" style="inset:0">
+              <div class="m-modal">
+                <h4>🔑 Kurtarma Kodunuz</h4>
+                <div style="font-size:8px;color:var(--soluk)">Bu kodu GÜVENLİ bir yere not edin. Şifrenizi unutursanız hesabınıza SADECE bu kodla geri dönebilirsiniz.</div>
+                <div class="m-kod">7KQ4M-X9TR2</div>
+                <div class="m-btn" style="padding:8px">Not Aldım, Devam Et</div>
+              </div>
+            </div>
+            <span class="pin ust" style="left:50%;margin-left:-10px;top:112px">1</span>
+            <span class="pin ust" style="left:50%;margin-left:-10px;top:358px">2</span>
+          </div>
+        </div></div><figcaption>Kurtarma kodu penceresi (kodunuz farklı olacaktır)</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Kurtarma kodunuzu güvenceye alın</h3>
+        <ol class="liste">
+          <li>Hesabınız oluşunca ekranda <b>kurtarma kodunuz</b> belirir. Bu kod her hesap için farklıdır.</li>
+          <li>Kodu <b>bir kâğıda yazın</b> ve güvenli bir yerde saklayın, ardından <b>Not Aldım, Devam Et</b> düğmesine dokunun.</li>
+        </ol>
+        <div class="not onemli"><div><b>Bu kod şifrenizin yedeğidir.</b> Ekranı kapatırsanız tekrar göremezsiniz. Kodu başkasıyla paylaşmayın; sahibi olan kişi şifrenizi değiştirebilir.</div></div>
+        <div class="not ipucu"><div>Yazarken karışmasın diye kod; <b>O/0, I/1</b> gibi benzer karakterlerden arındırılmış üretilir. Telefonda <b>ekran görüntüsü</b> almak da bir yöntemdir, ama kâğıt daha güvenlidir.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>Şifrenizi unutursanız</h3>
+        <ol class="liste">
+          <li>Giriş ekranında <b>Şifremi unuttum / Hesabı sıfırla</b> bağlantısına dokunun.</li>
+          <li><b>Kurtarma Kodu</b> ve <b>Yeni Şifre</b> girip <b>Şifreyi Değiştir</b>'e dokunun.</li>
+          <li>Kodu da kaybettiyseniz <b>Hesabı Tamamen Sıfırla</b> ile yeni kullanıcı adı/şifre oluşturabilirsiniz.</li>
+        </ol>
+        <div class="not ipucu"><div>Hesabı sıfırlamak yalnızca <b>giriş bilgilerinizi</b> sıfırlar; stok, cari, fatura gibi verileriniz silinmez.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="govde" style="background:linear-gradient(#f6ecd9,#F3F5F8 45%);padding-top:26px">
+            <div style="text-align:center"><div style="font-size:26px">📱</div><b style="font-size:13px;color:var(--lacivert)">DostCari Muhasebe</b><div style="color:var(--soluk);font-size:8px;margin:2px 0 10px">Hesabınıza giriş yapın</div></div>
+            <div class="m-etiket">Kullanıcı Adı</div><div class="m-girdi dolu">Ahmet Yılmaz</div>
+            <div class="m-etiket">Şifre</div><div class="m-girdi">••••••••</div>
+            <div class="m-btn" style="margin-top:9px;padding:8px">Giriş Yap</div>
+            <div style="text-align:center;color:var(--mavi);font-weight:700;font-size:9px;margin-top:12px">Şifremi unuttum / Hesabı sıfırla</div>
+            <span class="pin sol" style="right:6px;top:208px">1</span>
+          </div>
+        </div></div><figcaption>Giriş ekranı</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 2 ============ -->
+<section class="bolum" id="b2">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">2</div><h2>Ana Panel ve Hızlı İşlem Kısayolları</h2></div>
+    <p class="giris">Giriş yaptıktan sonra karşınıza çıkan <b>Ana Sayfa</b>, işletmenizin bugünkü durumunu tek bakışta gösterir ve tüm modüllere kısayol sunar.</p>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Ekran</span>Ana sayfayı tanıyın</h3>
+        <ol class="liste">
+          <li><b>Bugünkü Özet:</b> bugün yapılan <b>tahsilat</b>, <b>ödeme</b> ve her para birimi için <b>kasa bakiyesi</b>.</li>
+          <li><b>Arama kutusu:</b> ürün adı, cari adı veya <b>barkod</b> yazarak anında arama yapın.</li>
+          <li><b>Hızlı İşlemler:</b> Stok, Cari, İşlemler, Kasa, Raporlar, Ayarlar, Kazançlar ve Yedekle kısayolları.</li>
+          <li><b>Özet kartları:</b> stok değeri, toplam alacağınız, toplam borcunuz, kasa miktarı. Karta dokunursanız ilgili listeye gidersiniz.</li>
+          <li><b>Alt menü:</b> Ana Sayfa · Stok · <b>+</b> · Cari · Raporlar. Ortadaki <b>+</b> hızlı ekleme menüsünü açar.</li>
+        </ol>
+        <div class="not ipucu"><div>Ana sayfanın altında <b>Yaklaşan Tahsilatlar</b> (size borcu olan cariler) ve <b>Son Faturalar</b> listeleri de bulunur.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="govde" style="background:linear-gradient(#f6ecd9,#F3F5F8 40%)">
+            <div class="m-satir" style="margin-bottom:6px"><div><b style="font-size:11.5px">Merhaba, Ahmet</b><div style="color:var(--soluk);font-size:8px">DostCari Muhasebe</div></div><div class="geri" style="background:#e5e9f1;color:#444">⚙️</div></div>
+            <div class="m-lacivert"><div class="m-satir"><span class="e">Bugünkü Özet</span><span class="e">14 Aralık 2026</span></div>
+              <div class="m-satir" style="margin-top:4px;align-items:flex-start"><div><div class="e">Tahsilat</div><div class="d" style="color:#7ee2b0">1.500 ₺</div></div><div><div class="e">Ödeme</div><div class="d">0 ₺</div></div><div><div class="e">Kasa Bakiyesi</div><div class="d">1.500 ₺</div><div class="d" style="font-size:10px">0 $</div></div></div></div>
+            <div class="m-girdi" style="margin-bottom:6px">🔎 Ürün, cari veya barkod ara…</div>
+            <div class="m-baslik2" style="margin-top:2px">Hızlı İşlemler</div>
+            <div class="m-izgara" style="margin-bottom:5px"><div><span style="background:#EDE9FE">📦</span>Stok</div><div><span style="background:#DBEAFE">👤</span>Cari</div><div><span style="background:#FDE68A">⚡</span>İşlemler</div><div><span style="background:#D1FAE5">💰</span>Kasa</div><div><span style="background:#DBEAFE">📊</span>Raporlar</div><div><span style="background:#E5E7EB">⚙️</span>Ayarlar</div><div><span style="background:#FEF9C3">💹</span>Kazanç</div><div><span style="background:#CFFAFE">☁️</span>Yedekle</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><div class="m-kart" style="margin:0;border-left:3px solid var(--altin)"><div class="m-etiket" style="margin:0">Stok Değeri</div><b>96.000 ₺</b></div><div class="m-kart" style="margin:0;border-left:3px solid var(--kirmizi)"><div class="m-etiket" style="margin:0">Alacağımız</div><b>32.000 ₺</b></div></div>
+            <span class="pin sol" style="right:5px;top:44px">1</span>
+            <span class="pin sol" style="right:5px;top:104px">2</span>
+            <span class="pin sol" style="right:5px;top:148px">3</span>
+            <span class="pin sol" style="right:5px;top:296px">4</span>
+          </div>
+          <div class="alt-nav"><div class="on"><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+          <span class="pin ust" style="left:50%;margin-left:-10px;bottom:6px;display:none"></span>
+          <span class="pin ust" style="left:50%;margin-left:-10px;bottom:-1px;z-index:9;display:none"></span>
+        </div></div><figcaption>Ana panel</figcaption></figure>
+
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="govde" style="background:#dfe3ea;display:flex;align-items:flex-end;padding:0">
+            <div style="background:#fff;border-radius:18px 18px 0 0;width:100%;padding:12px">
+              <div style="font-weight:800;font-size:12px;margin-bottom:8px">Hızlı Ekle</div>
+              <div class="m-izgara" style="grid-template-columns:repeat(3,1fr);gap:7px"><div><span style="background:#EDE9FE">📦</span>Stok</div><div><span style="background:#DBEAFE">👤</span>Cari</div><div><span style="background:#FDE68A">🧾</span>Fatura</div><div><span style="background:#FEF9C3">📄</span>Dekont</div><div><span style="background:#D1FAE5">⬆️</span>Kasa Girişi</div><div><span style="background:#FEE2E2">⬇️</span>Kasa Çıkışı</div></div>
+              <div class="m-btn alt" style="margin-top:6px">Hızlı İşlemler</div>
+              <div class="m-btn alt" style="margin-top:5px">Kapat</div>
+            </div>
+            <span class="pin sag" style="left:50px;top:240px;display:none"></span>
+            <span class="pin ust" style="left:50%;margin-left:-10px;top:270px;display:none"></span>
+            <span class="pin sol" style="right:8px;top:300px">5</span>
+          </div>
+        </div></div><figcaption>+ düğmesine dokununca açılan Hızlı Ekle menüsü</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="not uyari"><div>Hızlı Ekle menüsü sayesinde bir ürün, cari, fatura, dekont veya kasa hareketini <b>hangi ekranda olursanız olun</b> iki dokunuşla başlatabilirsiniz.</div></div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 3 ============ -->
+<section class="bolum" id="b3">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">3</div><h2>Cari Hesap Oluşturma, Borç/Alacak ve PDF Ekstre Paylaşımı</h2></div>
+    <p class="giris"><b>Cari</b>, sizinle ticaret yaptığınız müşteri ve tedarikçilerdir. Her carinin bir <b>bakiyesi</b> vardır: bakiye <b>artarsa</b> cari size borçlanmıştır, <b>azalırsa</b> ödeme yapmıştır.</p>
+
+    <table class="tablo">
+      <tr><th>İşlem</th><th>Cari bakiyesine etkisi</th></tr>
+      <tr><td>Satış Faturası · Borç Dekontu · Borç hareketi</td><td><span class="chip k">▲ Bakiye artar</span> — cari size borçlanır</td></tr>
+      <tr><td>Alış Faturası · Alacak Dekontu · Tahsilat</td><td><span class="chip y">▼ Bakiye azalır</span> — cari borcunu öder (ya da siz ona borçlanırsınız)</td></tr>
+    </table>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Yeni cari ekleyin</h3>
+        <ol class="liste">
+          <li>Alt menüden <b>Cari</b>'ye girin, sağ üstteki <b>+</b> düğmesine dokunun (ya da ortadaki + → <b>Cari</b>).</li>
+          <li><b>Cari Adı</b>'nı yazın (zorunlu). <b>Tipi</b> (örn. Müşteri/Tedarikçi), <b>Telefon</b> ve <b>Adres</b> isteğe bağlıdır.</li>
+          <li>Carinin hesabının tutulacağı <b>Para Birimi</b>'ni seçin.</li>
+          <li><b>Kaydet</b>'e dokunun.</li>
+        </ol>
+        <div class="not ipucu"><div>Yeni müşteri tipi eklemek için <b>Ayarlar → Müşteri Tipleri</b> bölümünü kullanın.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Yeni Cari</div>
+          <div class="govde">
+            <div class="m-etiket" style="margin-top:0">Cari Adı *</div><div class="m-girdi dolu">Mehmet Yılmaz</div>
+            <div class="m-etiket">Tipi</div><div class="m-girdi dolu">Müşteri ⌄</div>
+            <div class="m-etiket">Telefon</div><div class="m-girdi dolu">0532 000 00 00</div>
+            <div class="m-etiket">Adres</div><div class="m-girdi">Adres (opsiyonel)</div>
+            <div class="m-etiket">Para Birimi</div><div class="m-girdi dolu">₺ Türk Lirası ⌄</div>
+            <div class="m-btn" style="margin-top:9px;padding:8px">Kaydet</div>
+            <span class="pin sol" style="right:6px;top:11px">1</span>
+            <span class="pin sol" style="right:6px;top:96px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:182px">3</span>
+            <span class="pin sol" style="right:6px;top:236px">4</span>
+            <span class="pin sol" style="right:6px;top:40px">2</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div class="on"><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Yeni cari ekleme formu</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Cari Ekstresi<span style="margin-left:auto;display:flex;gap:4px"><span class="geri">✏️</span><span class="geri">🗑️</span></span></div>
+          <div class="govde">
+            <div class="m-satir" style="justify-content:flex-start;gap:8px;margin-bottom:5px"><div class="m-avatar" style="width:30px;height:30px;font-size:13px">M</div><div><b style="font-size:11px">Mehmet Yılmaz</b><div style="color:var(--soluk);font-size:8px">0532 000 00 00</div></div></div>
+            <div class="m-lacivert" style="text-align:center;padding:6px"><span style="background:#fff;color:var(--kirmizi);border-radius:5px;padding:2px 7px;font-weight:800;font-size:9px">32.000,00 ₺ borçlu</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><div class="m-btn alt">🧾 Fatura Kes</div><div class="m-btn alt">📄 Dekont Kes</div></div>
+            <div class="m-satir" style="margin:6px 0"><div class="m-btn alt" style="padding:4px 7px">⋮ Dışa Aktar</div><div class="m-btn alt" style="padding:4px 7px">+ Hareket Ekle</div></div>
+            <div class="m-oge" style="border-left:3px solid var(--kirmizi)"><div><b>🧾 Satış Faturası</b><small>14.12.2026 · iPhone 13 ×1</small></div><div style="text-align:right"><b class="m-kirmizi">▲ +32.000 ₺</b><small>Bakiye: 32.000 ₺ B</small></div></div>
+            <div class="m-oge" style="border-left:3px solid var(--yesil)"><div><b>📄 Alacak Dekontu</b><small>15.12.2026 · Kısmi tahsilat</small></div><div style="text-align:right"><b class="m-yesil">▼ −10.000 ₺</b><small>Bakiye: 22.000 ₺ B</small></div></div>
+            <div class="m-oge" style="border-left:3px solid var(--kirmizi)"><div><b>🔺 Borç</b><small>16.12.2026 · Elle borç ✏️ 🗑️</small></div><div style="text-align:right"><b class="m-kirmizi">▲ +500 ₺</b><small>Bakiye: 22.500 ₺ B</small></div></div>
+            <span class="pin sag" style="left:4px;top:100px;display:none"></span>
+            <span class="pin sol" style="right:4px;top:40px">1</span>
+            <span class="pin sol" style="right:4px;top:96px;display:none"></span>
+            <span class="pin alt" style="left:52px;top:58px">2</span>
+            <span class="pin alt" style="right:52px;top:58px">3</span>
+            <span class="pin sol" style="right:90px;top:176px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:210px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div class="on"><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Cari ekstresi (hesap hareketleri)</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Borç, alacak ve tahsilat işleyin</h3>
+        <ol class="liste">
+          <li>Carinin üzerine dokunarak <b>Cari Ekstresi</b>'ni açın. Üstte <b>güncel bakiye</b> görünür.</li>
+          <li><b>🧾 Fatura Kes</b>: satış veya alış faturası düzenler. Ayrıntısı Bölüm 4'te.</li>
+          <li><b>📄 Dekont Kes</b>: borç veya alacak dekontu (tahsilat/ödeme belgesi) oluşturur.</li>
+          <li><b>+ Hareket Ekle</b>: fatura/dekont gerekmeden hızlıca <b>Borç</b> ya da <b>Alacak / Tahsilat</b> yazar.</li>
+        </ol>
+        <p style="margin:12px 0 4px"><b>Tahsilat nasıl yapılır?</b> <i>+ Hareket Ekle → Yön: Alacak / Tahsilat (bakiye azalır) → Tutar → Kasaya Yansısın mı? "Evet, kasaya giriş olarak işlensin" → Kaydet.</i> Böylece hem cari borcu düşer hem de para kasanıza girer.</p>
+        <div class="not ipucu"><div>Her satır <b>tek satırdadır</b>: kırmızı <b>▲</b> bakiyeyi artıran, yeşil <b>▼</b> bakiyeyi azaltan işlemdir; altındaki küçük yazı o andaki bakiyedir. (B = cari borçlu, A = cari alacaklı.) Satıra dokununca fatura/dekont <b>ayrıntısına</b> gider, oradan düzenleyebilirsiniz. Elle girilen hareketlerde ✏️ ve 🗑️ düğmeleri vardır.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>PDF ekstreyi paylaşın</h3>
+        <ol class="liste">
+          <li>Ekstrede dilerseniz <b>tarih aralığı</b> seçip <b>Filtrele</b>'ye dokunun.</li>
+          <li><b>⋮ Dışa Aktar</b> menüsünü açın.</li>
+          <li><b>📄 PDF</b> dosya olarak kaydeder, <b>📤 Paylaş</b> WhatsApp/e-posta gibi uygulamalara gönderir, <b>📊 Excel</b> tablo üretir, <b>🖨️ Yazdır</b> yazıcıya gönderir.</li>
+        </ol>
+        <div class="not ipucu"><div>PDF ekstrede <b>Tarih · Açıklama · Borç · Alacak · Bakiye</b> sütunları ve en altta <b>toplam</b> ile <b>bakiye</b> satırı bulunur. Açıklama sütununda fatura/dekont açıklamaları ve ürünler tek satırda yer alır.</div></div>
+        <div class="not uyari"><div>PDF ve Excel dosyalarını hazırlayan bileşenler ilk kullanımda internetten yüklenir. Bu işlemleri yaparken <b>internet bağlantınız açık</b> olsun.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Cari Ekstresi</div>
+          <div class="govde">
+            <div class="m-lacivert" style="text-align:center;padding:6px"><span style="background:#fff;color:var(--kirmizi);border-radius:5px;padding:2px 7px;font-weight:800;font-size:9px">22.500,00 ₺ borçlu</span></div>
+            <div class="m-satir" style="margin:4px 0"><div class="m-girdi" style="flex:1">01.12.2026</div><div class="m-girdi" style="flex:1">31.12.2026</div><div class="m-btn alt" style="padding:5px 7px">Filtrele</div></div>
+            <div class="m-btn alt" style="padding:4px 7px;display:inline-block;margin-top:2px">⋮ Dışa Aktar</div>
+            <div class="m-menu" style="left:10px;top:84px"><div>📄 PDF</div><div>📊 Excel</div><div>📤 Paylaş</div><div style="border:0">🖨️ Yazdır</div></div>
+            <div class="m-oge" style="margin-top:84px;opacity:.55"><div><b>🧾 Satış Faturası</b><small>14.12.2026</small></div><b class="m-kirmizi">▲ +32.000 ₺</b></div>
+            <span class="pin sag" style="left:6px;top:100px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:46px">1</span>
+            <span class="pin ust" style="left:8px;top:68px;display:none"></span>
+            <span class="pin sol" style="left:92px;top:108px">2</span>
+            <span class="pin sol" style="left:92px;top:138px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div class="on"><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Dışa Aktar menüsü</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 4 ============ -->
+<section class="bolum" id="b4">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">4</div><h2>Stok Kartı Ekleme, Kamera ile Barkod Okuma ve Satış/Alış İşlemleri</h2></div>
+    <p class="giris">Her ürün için bir <b>stok kartı</b> açarsınız. Satış ve alış faturaları stok adedini <b>otomatik</b> günceller; kritik seviyenin altına düşen ürünler uyarılır.</p>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Stok kartı oluşturun</h3>
+        <ol class="liste">
+          <li>Alt menüden <b>Stok</b> → <b>+</b> (veya ortadaki + → <b>Stok</b>).</li>
+          <li><b>Ürün Adı</b>'nı yazın (zorunlu); isterseniz <b>📷 Fotoğraf Çek</b> veya <b>🖼️ Galeriden Seç</b> ile fotoğraf ekleyin.</li>
+          <li><b>Kategori</b> seçin. Yeni kategori için "Kategorileri Yönet" bağlantısını kullanın.</li>
+          <li><b>Barkod</b> kutusuna yazın ya da <b>📷 Tara</b> ile kamerayla okutun.</li>
+          <li>Telefon/cihaz satıyorsanız <b>IMEI 1, IMEI 2</b> ve <b>Seri No</b> alanlarını doldurun; her birinin yanındaki 📷 düğmesi kamerayla okur.</li>
+          <li>Aşağıda <b>Para Birimi, Alış Fiyatı, Satış Fiyatı, Başlangıç Stok Adedi</b> ve <b>Kritik Stok Seviyesi</b>'ni girip <b>Kaydet</b>'e dokunun.</li>
+        </ol>
+        <div class="not ipucu"><div><b>Kritik Stok Seviyesi</b>: stok bu sayıya inince ürün listede uyarı verir; sipariş vermeniz gerektiğini hatırlatır.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Yeni Ürün</div>
+          <div class="govde">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:2px"><div class="m-btn alt" style="padding:5px">📷 Fotoğraf Çek</div><div class="m-btn alt" style="padding:5px">🖼️ Galeriden</div></div>
+            <div class="m-etiket">Ürün Adı *</div><div class="m-girdi dolu">iPhone 13 128GB</div>
+            <div class="m-etiket">Kategori</div><div class="m-girdi dolu">Telefon ⌄</div>
+            <div class="m-etiket">Barkod</div><div class="m-satir"><div class="m-girdi" style="flex:1">8690000000012</div><div class="m-btn alt" style="padding:5px 7px">📷 Tara</div></div>
+            <div class="m-etiket">IMEI 1 (varsa)</div><div class="m-satir"><div class="m-girdi" style="flex:1">Birinci IMEI</div><div class="m-btn alt" style="padding:5px 7px">📷</div></div>
+            <div class="m-satir" style="margin-top:2px"><div style="flex:1"><div class="m-etiket">Alış Fiyatı</div><div class="m-girdi dolu">28.000</div></div><div style="flex:1"><div class="m-etiket">Satış Fiyatı</div><div class="m-girdi dolu">32.000</div></div></div>
+            <div class="m-satir"><div style="flex:1"><div class="m-etiket">Başlangıç Adedi</div><div class="m-girdi dolu">4</div></div><div style="flex:1"><div class="m-etiket">Kritik Seviye</div><div class="m-girdi dolu">2</div></div></div>
+            <div class="m-btn" style="margin-top:7px">Kaydet</div>
+            <span class="pin sol" style="right:6px;top:13px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:48px">2</span>
+            <span class="pin ust" style="right:22px;top:122px;display:none"></span>
+            <span class="pin ust" style="right:22px;top:140px;display:none"></span>
+            <span class="pin sol" style="right:60px;top:132px;display:none"></span>
+            <span class="pin ust" style="right:24px;top:108px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:118px">4</span>
+            <span class="pin sol" style="right:6px;top:158px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:200px">6</span>
+            <span class="pin sol" style="right:6px;top:236px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div class="on"><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Yeni ürün (stok kartı) formu</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik" style="background:#0b0f18"><div class="geri">✕</div>Barkod Tara</div>
+          <div class="m-kamera">
+            <div class="m-cerceve"><div class="m-barkod"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div style="position:absolute;bottom:14px;left:10px;right:10px;color:#e8edf8;font-size:8.5px;text-align:center">Barkodu çerçeve içine getirin</div>
+            <div style="position:absolute;top:8px;right:10px;display:flex;gap:5px"><span class="geri">🔦</span><span class="geri">🔄</span></div>
+            <span class="pin sol" style="right:30px;top:140px;display:none"></span>
+            <span class="pin ust" style="left:50%;margin-left:-10px;top:300px;display:none"></span>
+            <span class="pin alt" style="left:50%;margin-left:-10px;top:122px">1</span>
+            <span class="pin sol" style="right:50px;top:30px;display:none"></span>
+            <span class="pin ust" style="right:36px;top:46px">2</span>
+          </div>
+          <div style="background:#0b0f18;padding:8px"><div class="m-satir"><div class="m-girdi" style="flex:1">Elle gir: 8690000000012</div><div class="m-btn alt" style="padding:5px 8px">Kullan</div></div></div>
+        </div></div><figcaption>Kamerayla barkod okutma</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Kamerayla barkod / IMEI okutun</h3>
+        <ol class="liste">
+          <li><b>📷 Tara</b>'ya dokunun; kamera izni isterse <b>İzin ver</b>'i seçin. Barkodu çerçevenin ortasına, düz ve aydınlık tutun. Okununca numara kutuya kendiliğinden yazılır.</li>
+          <li>Karanlıkta <b>🔦 el feneri</b>, kamera değiştirmek için <b>🔄</b> düğmesini kullanın.</li>
+          <li>Okuyamazsanız altaki kutuya numarayı <b>elle yazıp "Kullan"</b>'a dokunun.</li>
+        </ol>
+        <div class="not ipucu"><div>Barkod okutma yalnızca <b>kamerayı</b> kullanır; görüntü telefona kaydedilmez. Aynı 📷 düğmesi <b>fatura keserken</b> ve <b>dekont keserken</b> ürünü bulmak için de vardır, ana sayfa aramasına barkodu yazarak da ürüne ulaşabilirsiniz.</div></div>
+        <div class="not uyari"><div>Kamera bazı eski cihaz veya tarayıcılarda canlı taramayı desteklemeyebilir. Bu durumda uygulama <b>fotoğraf çekerek</b> okumayı dener ya da barkodu elle girmenizi ister.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>Satış ve alış faturası kesin</h3>
+        <ol class="liste">
+          <li>Ortadaki <b>+ → Fatura</b>'ya veya cari ekranındaki <b>🧾 Fatura Kes</b>'e dokunun.</li>
+          <li>Üstten <b>Satış Faturası</b> (mal sattınız) veya <b>Alış Faturası</b> (mal aldınız) seçin. Gerekirse <b>Tarih</b>'i değiştirin.</li>
+          <li><b>Cari</b>'yi seçin. Cari seçmezseniz işlem <b>peşin</b> kabul edilir.</li>
+          <li>Ürünü listeden seçin veya <b>📷 Kamera ile Tara</b>'ya dokunun; <b>Miktar</b> ve <b>Birim fiyat</b> yazıp <b>Ekle</b>'ye dokunun. Birden çok ürün ekleyebilirsiniz.</li>
+          <li><b>Kasa Etkisi</b>: <i>Kasaya işlenmesin (veresiye)</i>, <i>Peşin tahsil edildi</i> ya da <i>Peşin ödendi</i> seçeneklerinden uygun olanı seçin.</li>
+          <li>Faturayı kaydedin: stok adedi, cari bakiyesi ve (seçtiyseniz) kasa <b>kendiliğinden</b> güncellenir.</li>
+        </ol>
+        <div class="not ipucu"><div>Fatura kalemine dokunursanız ürün bilgisini görür, <b>miktar ve fiyatı</b> düzeltebilir veya <b>✏️ Ürünü Düzenle</b> ile stok kartına gidebilirsiniz. Kalemleri <b>sürükleyerek</b> sıralayabilirsiniz. Faturayı sonradan <b>Faturayı Düzenle</b> ile değiştirirseniz stok, cari ve kasa kayıtları otomatik yeniden hesaplanır.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Yeni Fatura</div>
+          <div class="govde">
+            <div class="m-sekme"><div class="on">Satış Faturası</div><div>Alış Faturası</div></div>
+            <div class="m-etiket" style="margin-top:2px">Cari (opsiyonel)</div><div class="m-girdi dolu">Mehmet Yılmaz ⌄</div>
+            <div class="m-etiket">Ürün ekle</div><div class="m-satir"><div class="m-girdi" style="flex:1">iPhone 13 (4 adet)</div><div class="m-btn alt" style="padding:5px 7px">📷</div></div>
+            <div class="m-satir" style="margin:4px 0"><div class="m-girdi" style="flex:1">1</div><div class="m-girdi" style="flex:1">32.000</div><div class="m-btn" style="padding:5px 8px">Ekle</div></div>
+            <div class="m-oge"><div><b>iPhone 13 128GB</b><small>1 × 32.000 ₺</small></div><b>32.000 ₺</b></div>
+            <div class="m-etiket">Kasa Etkisi</div><div class="m-girdi dolu" style="font-size:8px">Kasaya işlenmesin (veresiye) ⌄</div>
+            <div class="m-satir" style="margin-top:6px"><b style="font-size:10px">Toplam</b><b style="font-size:12px">32.000,00 ₺</b></div>
+            <div class="m-btn" style="margin-top:6px">Faturayı Kaydet</div>
+            <span class="pin sol" style="right:6px;top:11px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:2px;display:none"></span>
+            <span class="pin ust" style="left:20px;top:28px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:34px">2</span>
+            <span class="pin sol" style="right:6px;top:70px">3</span>
+            <span class="pin sol" style="right:42px;top:104px">4</span>
+            <span class="pin sol" style="right:6px;top:168px">5</span>
+            <span class="pin sol" style="right:6px;top:236px">6</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div class="on"><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Satış faturası düzenleme ekranı</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ürün Detayı<span class="sag" style="font-size:10px">✏️</span></div>
+          <div class="govde">
+            <div class="m-satir" style="justify-content:flex-start;gap:8px;margin-bottom:5px"><div class="m-avatar" style="width:34px;height:34px;background:#EDE9FE;color:var(--mor)">📦</div><div><b style="font-size:11px">iPhone 13 128GB</b><div style="color:var(--soluk);font-size:8px">Telefon · Barkod 8690000000012</div></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px"><div class="m-btn alt" style="padding:5px 2px;font-size:8px">🧾 Satış</div><div class="m-btn alt" style="padding:5px 2px;font-size:8px">📥 Alış</div><div class="m-btn alt" style="padding:5px 2px;font-size:8px">📄 Dekont</div></div>
+            <div class="m-satir" style="margin:6px 0"><div class="m-kart" style="margin:0;flex:1"><div class="m-etiket" style="margin:0">Stok</div><b>3 adet</b></div><div class="m-kart" style="margin:0;flex:1"><div class="m-etiket" style="margin:0">Satış Fiyatı</div><b>32.000 ₺</b></div></div>
+            <div class="m-baslik2">Stok Hareketleri <span class="m-btn alt" style="float:right;padding:2px 6px;font-size:8px">⋮ Dışa Aktar</span></div>
+            <div class="m-oge"><div><b>Satış Faturası — çıkış 1 adet</b><small>14.12.2026 · Mehmet Yılmaz</small></div><span style="color:var(--soluk)">›</span></div>
+            <div class="m-oge"><div><b>⬆️ Giriş — 4 adet</b><small>10.12.2026 · Açılış stoğu</small></div><span>✏️ 🗑️</span></div>
+            <span class="pin sol" style="right:6px;top:80px">1</span>
+            <span class="pin sol" style="right:6px;top:170px">2</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div class="on"><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Ürün detayı ve stok hareketleri</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 4</span>Ürün kartındaki kısayollar</h3>
+        <ol class="liste">
+          <li>Stok listesinde ürüne dokunun. <b>🧾 Satış</b>, <b>📥 Alış</b> ve <b>📄 Dekont</b> kısayolları, ürün seçili olarak doğrudan ilgili formu açar.</li>
+          <li>Aşağıda <b>Stok Hareketleri</b> listelenir: fatura/dekont kaynaklı satırlara dokununca belge açılır; elle girilenleri ✏️ ile düzeltebilir, 🗑️ ile silebilirsiniz. <b>Dışa Aktar</b> ile PDF/Excel alırsınız.</li>
+        </ol>
+        <div class="not ipucu"><div>Stok adedini elle değiştirmek istemezsiniz; bunun yerine <b>Hareket Ekle</b> ile <i>giriş/çıkış</i> hareketi girin. Böylece geçmiş kaydı tutulur.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 5 ============ -->
+<section class="bolum" id="b5">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">5</div><h2>Kasa Takibi, Gelir-Gider ve Çoklu Para Birimi Kullanımı</h2></div>
+    <p class="giris">Kasa, elinizdeki gerçek parayı gösterir. <b>Her para birimi ayrı bir kasa gibi</b> tutulur: ₺, $ ve € birbirine karışmaz.</p>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Kasa ekranı</h3>
+        <ol class="liste">
+          <li>Ana sayfadan <b>Kasa</b>'ya (ya da İşlemler → Kasa) girin. Üstteki lacivert kutuda her para biriminin <b>güncel kasa bakiyesi</b> görünür.</li>
+          <li><b>Tarih aralığı</b> seçip <b>Filtrele</b>'ye dokunun; <b>Aralıktaki Giriş</b> ve <b>Aralıktaki Çıkış</b> toplamları güncellenir.</li>
+          <li>Listedeki satıra dokunarak hareketi <b>düzenleyebilir</b> veya kaynağına (fatura/dekont) gidebilirsiniz.</li>
+          <li><b>⋮ Dışa Aktar</b> ile kasa hareketlerini PDF/Excel olarak alabilirsiniz.</li>
+        </ol>
+        <div class="not ipucu"><div>Fatura, dekont veya cari hareketinde <b>kasa etkisi</b> seçtiyseniz kasa hareketi <b>kendiliğinden</b> oluşur; ayrıca elle girmeniz gerekmez.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Kasa<span class="sag">+</span></div>
+          <div class="govde">
+            <div class="m-lacivert" style="text-align:center"><div class="e" style="font-weight:700">KASA BAKİYESİ · PARA BİRİMİNE GÖRE</div><div class="d">1.500,00 ₺</div><div class="d">250,00 $</div><div class="d">0,00 €</div></div>
+            <div class="m-satir"><div class="m-girdi" style="flex:1">01.12.2026</div><div class="m-girdi" style="flex:1">14.12.2026</div><div class="m-btn alt" style="padding:5px 6px">Filtrele</div></div>
+            <div class="m-satir" style="margin:6px 0"><div class="m-kart" style="margin:0;flex:1;text-align:center"><div class="m-etiket" style="margin:0">Aralıktaki Giriş</div><b class="m-yesil">1.500 ₺</b></div><div class="m-kart" style="margin:0;flex:1;text-align:center"><div class="m-etiket" style="margin:0">Aralıktaki Çıkış</div><b class="m-kirmizi">400 ₺</b></div></div>
+            <div class="m-oge"><div><b>⬆️ Giriş · Manuel</b><small>14.12.2026 · Kılıf satışı</small></div><b>1.500 ₺</b></div>
+            <div class="m-oge"><div><b>⬇️ Çıkış · Manuel</b><small>13.12.2026 · Elektrik faturası</small></div><b>400 ₺</b></div>
+            <span class="pin sol" style="right:6px;top:30px">1</span>
+            <span class="pin sol" style="right:6px;top:98px">2</span>
+            <span class="pin sol" style="right:6px;top:176px">3</span>
+            <span class="pin ust" style="right:5px;top:-30px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+          <span class="pin alt" style="right:14px;top:36px;margin-top:0;display:none"></span>
+        </div></div><figcaption>Kasa ekranı</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Yeni Kasa Hareketi</div>
+          <div class="govde">
+            <div class="m-etiket" style="margin-top:0">Hareket Tipi</div><div class="m-girdi dolu">Çıkış (kasadan para çıktı) ⌄</div>
+            <div class="m-etiket">Para Birimi</div><div class="m-girdi dolu">₺ Türk Lirası ⌄</div>
+            <div class="m-etiket">Tutar *</div><div class="m-girdi dolu">400</div>
+            <div class="m-etiket">Tarih</div><div class="m-girdi dolu">13.12.2026</div>
+            <div class="m-etiket">Açıklama</div><div class="m-girdi dolu">Elektrik faturası</div>
+            <div class="m-btn" style="margin-top:9px;padding:8px">Kaydet</div>
+            <span class="pin sol" style="right:6px;top:11px">1</span>
+            <span class="pin sol" style="right:6px;top:54px">2</span>
+            <span class="pin sol" style="right:6px;top:96px">3</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Gelir / gider (kasa hareketi) ekleme</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Gelir ve gider girin</h3>
+        <ol class="liste">
+          <li>Kasa ekranında sağ üstteki <b>+</b>'ya (ya da Hızlı Ekle → <b>Kasa Girişi / Kasa Çıkışı</b>) dokunun.</li>
+          <li><b>Hareket Tipi</b>: <i>Giriş</i> = kasaya para girdi (gelir), <i>Çıkış</i> = kasadan para çıktı (gider: kira, fatura, maaş…).</li>
+          <li><b>Para Birimi</b> ve <b>Tutar</b>'ı yazın; <b>Tarih</b> ve <b>Açıklama</b> ekleyip <b>Kaydet</b>'e dokunun.</li>
+        </ol>
+        <div class="not ipucu"><div>Gün sonunda kasanızdaki gerçek parayı sayıp ekrandaki bakiyeyle karşılaştırın. Fark varsa <b>Kasa</b> listesinde unutulan bir gelir/gider olabilir.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>Yeni para birimi ve kur ekleyin</h3>
+        <ol class="liste">
+          <li><b>Ayarlar → Para Birimleri ve Kurlar → 💱 Para Birimlerini ve Kurları Yönet</b>'e girin.</li>
+          <li>Yeni bir para birimi (dolar, euro, altın vb.) ekleyip <b>1 birimin Türk Lirası karşılığını</b> yazın (örn. 1 $ = 50 ₺).</li>
+          <li>Kurlar değiştikçe aynı yerden güncelleyin.</li>
+        </ol>
+        <p style="margin:12px 0 4px"><b>Para birimleri nerede işe yarar?</b></p>
+        <table class="tablo">
+          <tr><th>Yer</th><th>Nasıl çalışır?</th></tr>
+          <tr><td>Stok kartı</td><td>Ürünün alış/satış fiyatı kendi para biriminde tutulur.</td></tr>
+          <tr><td>Fatura</td><td>"Faturalanacak para birimi"ni seçersiniz; ürün fiyatı kurla çevrilir. Dilerseniz TL değerinden de fatura kesebilirsiniz.</td></tr>
+          <tr><td>Kasa</td><td>Hangi para biriminden giriş/çıkış yaptıysanız kasaya <b>o para biriminde</b> yansır.</td></tr>
+          <tr><td>Cari / Dekont</td><td>Cari hesabı kendi para biriminde tutulur; farklı birimdeki işlemler kurla çevrilerek işlenir.</td></tr>
+        </table>
+        <div class="not uyari"><div>Kur eklemediğiniz bir para birimi için çeviri yapılamaz. Önce kuru girin, sonra işlem yapın. Geçmiş işlemler, kur değişse bile kendi tutarlarında kalır.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ayarlar</div>
+          <div class="govde">
+            <div class="m-baslik2" style="margin-top:0">Stok Kategorileri</div>
+            <div class="m-btn alt">🏷️ Kategorileri Yönet</div>
+            <div class="m-baslik2">Para Birimleri ve Kurlar</div>
+            <div style="font-size:8px;color:var(--soluk);margin-bottom:4px">Yeni para birimi (döviz vb.) ekleyin ve her birinin TL karşılığını yazın (örn. 1 $ = 50 ₺).</div>
+            <div style="font-size:8px;margin-bottom:4px">$ (USD): <b>50,00 ₺</b> · € (EUR): <b>54,00 ₺</b></div>
+            <div class="m-btn alt">💱 Para Birimlerini ve Kurları Yönet</div>
+            <div class="m-baslik2">Müşteri Tipleri</div>
+            <div class="m-btn alt">🏷️ Müşteri Tiplerini Yönet</div>
+            <span class="pin sol" style="right:6px;top:120px">1</span>
+            <span class="pin sol" style="right:6px;top:88px;display:none"></span>
+            <span class="pin sol" style="right:6px;top:148px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Ayarlar → Para Birimleri ve Kurlar</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 6 ============ -->
+<section class="bolum" id="b6">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">6</div><h2>Aynı Wi-Fi / Hotspot Ağındaki Bilgisayardan (PC) Bağlanma ve PIN Koruması</h2></div>
+    <p class="giris">Telefonunuzdaki verileri, <b>aynı Wi-Fi veya telefonunuzun hotspot'una bağlı</b> bir bilgisayar ya da tabletin tarayıcısından da yönetebilirsiniz. Veriler yine telefonunuzda durur; bilgisayar sadece ona bağlanan bir <b>ekran ve klavye</b> gibi çalışır.</p>
+    <div class="not uyari" style="margin-top:0"><div>Bu özellik <b>Android uygulamasında</b>, yerel sunucu etkinse kullanılabilir. Ayarlar'da adres görünmüyorsa bu özellik sürümünüzde etkin değildir.</div></div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Telefonda PIN belirleyin ve adresi öğrenin</h3>
+        <ol class="liste">
+          <li>Telefonda <b>Ayarlar → Uzaktan Erişim</b> kartını açın.</li>
+          <li>Kartta <b>🟢 Sunucu çalışıyor</b> ifadesi ve <b>http://192.168.x.x:8080</b> biçiminde bir adres görünür. Bu adresi not edin.</li>
+          <li><b>Ağ PIN Kodu</b> kutusuna <b>4 haneli</b> bir sayı yazın ve <b>💾 PIN'i Kaydet</b>'e dokunun.</li>
+        </ol>
+        <div class="not onemli"><div>PIN belirlemezseniz aynı ağdaki <b>herkes</b> verilerinize ulaşabilir. Kafe, otel gibi <b>herkese açık Wi-Fi</b>'larda bu özelliği kullanmayın; kendi hotspot'unuz veya işyeri ağınız en güvenlisidir.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ayarlar</div>
+          <div class="govde">
+            <div class="m-baslik2" style="margin-top:0">Uzaktan Erişim</div>
+            <div class="m-kart" style="border-left:3px solid var(--altin)"><div style="font-weight:700">🟢 Sunucu çalışıyor</div><b style="font-size:11px;color:var(--lacivert)">http://192.168.1.25:8080</b></div>
+            <div style="font-size:8px;color:var(--soluk)">Aynı Wi-Fi/Hotspot ağındaki bilgisayar veya tabletin tarayıcısına bu adresi yazın.</div>
+            <div class="m-etiket">Ağ PIN Kodu (4 hane)</div><div class="m-girdi dolu">••••</div>
+            <div style="font-size:8px;color:var(--soluk);margin:4px 0">🔒 Başka cihazlardan bağlanırken bu PIN sorulur.</div>
+            <div class="m-btn">💾 PIN'i Kaydet</div>
+            <span class="pin sol" style="right:6px;top:44px">2</span>
+            <span class="pin sol" style="right:6px;top:114px">3</span>
+            <span class="pin sol" style="right:6px;top:206px;display:none"></span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Telefon: Ayarlar → Uzaktan Erişim</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <div class="pc">
+          <div class="pc-ekran">
+            <div class="pc-bar"><i></i><i></i><i></i><div class="pc-url">192.168.1.25:8080</div></div>
+            <div class="pc-govde">
+              <div class="pc-pin"><div class="ikon">🌐</div><b>DostCari Muhasebe</b><div style="font-size:11px;color:var(--soluk)">Bu cihaza erişmek için 4 haneli Ağ PIN'ini girin</div>
+                <div class="pc-kutular"><span>•</span><span>•</span><span>•</span><span>•</span></div>
+                <div class="pc-btn">Bağlan</div></div>
+              <span class="pin sol" style="left:auto;right:calc(50% + 140px);top:58px;display:none"></span>
+              <span class="pin ust" style="left:80px;top:-14px;z-index:9">1</span>
+              <span class="pin sag" style="left:34px;top:130px">2</span>
+              <span class="pin sag" style="left:34px;top:214px">3</span>
+            </div>
+          </div>
+          <div class="pc-taban"></div>
+          <div style="text-align:center;font-size:.8rem;color:var(--soluk);margin-top:10px;font-weight:600">Bilgisayarın tarayıcısı: PIN ekranı</div>
+        </div>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Bilgisayardan bağlanın</h3>
+        <ol class="liste">
+          <li>Bilgisayarın <b>aynı Wi-Fi'ye</b> (veya telefonun hotspot'una) bağlı olduğundan emin olun.</li>
+          <li>Tarayıcının adres çubuğuna telefondaki adresi <b>aynen</b> yazın: <b>http://192.168.1.25:8080</b> (sizinki farklı olabilir). Sonunda <b>:8080</b> olmasına dikkat edin.</li>
+          <li>Açılan ekranda <b>4 haneli Ağ PIN</b>'inizi girip <b>Bağlan</b>'a basın. Yanlış PIN'i 5 kez girerseniz 30 saniye beklemeniz gerekir.</li>
+          <li>PIN doğruysa uygulamanın giriş ekranı gelir; kullanıcı adı ve <b>uygulama şifrenizle</b> giriş yapın.</li>
+        </ol>
+        <div class="not ipucu"><div>Ayarlar ekranında bilgisayarda <b>"🌐 Uzak İstemci Modu Aktif"</b> yazısını görürsünüz.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>Veriler nasıl eşitlenir?</h3>
+        <ul style="padding-left:20px;margin:6px 0">
+          <li>Bilgisayar açılırken <b>tüm verileri telefondan çeker</b>; bilgisayarın kendi belleği kullanılmaz.</li>
+          <li>Bilgisayarda yaptığınız <b>her kayıt, güncelleme ve silme</b> birkaç saniye içinde telefona gönderilir.</li>
+          <li>Telefondaki değişiklikler bilgisayara yaklaşık <b>15 saniyede</b> yansır. Bir form veya pencere açıkken veri yenilenmez; böylece yazdığınız şey kaybolmaz.</li>
+          <li>Ayarlar'daki <b>🔄 Şimdi Eşitle</b> düğmesiyle eşitlemeyi hemen yaptırabilirsiniz.</li>
+        </ul>
+        <div class="not uyari"><div><b>Aynı anda iki cihazda aynı kaydı düzenlemeyin.</b> Çakışma olursa <b>en son gönderilen</b> geçerli olur. Telefon uygulaması kapalıysa veya telefon ağdan ayrılırsa bilgisayar "Telefona ulaşılamıyor" der; telefonu açıp aynı ağa bağlanın ve yenileyin.</div></div>
+        <div class="not ipucu"><div>Telefon <b>hotspot</b> modundaysa bilgisayarı o ağa bağlayın. Adres çoğunlukla <b>192.168.43.1:8080</b> gibi görünür; kesin adresi yine Ayarlar kartından okuyun.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0">
+          <div class="cerceve flow" style="height:auto;border-radius:22px;padding:14px;background:#fff;box-shadow:none;border:1px solid var(--cizgi);width:262px">
+            <div style="font-weight:800;color:var(--lacivert);margin-bottom:8px">🔁 Eşitleme akışı</div>
+            <div style="display:grid;gap:8px;font-size:.82rem">
+              <div style="display:flex;gap:10px;align-items:center"><span class="ic-no" style="flex:0 0 34px;height:34px;font-size:1rem">📱</span><div><b>Telefon</b><br><span style="color:var(--soluk)">Veriler burada saklanır</span></div></div>
+              <div style="text-align:center;color:var(--altin-koyu);font-weight:900;line-height:1">⇅<br><small style="font-weight:600;color:var(--soluk)">Wi-Fi / Hotspot · PIN</small></div>
+              <div style="display:flex;gap:10px;align-items:center"><span class="ic-no" style="flex:0 0 34px;height:34px;font-size:1rem">💻</span><div><b>Bilgisayar / Tablet</b><br><span style="color:var(--soluk)">Tarayıcıdan yönetim</span></div></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÖLÜM 7 ============ -->
+<section class="bolum" id="b7">
+  <div class="kart">
+    <div class="bolum-baslik"><div class="bolum-no">7</div><h2>Veritabanı Yedekleme, Geri Yükleme ve Excel/PDF Raporlama</h2></div>
+    <p class="giris">Verileriniz yalnızca telefonunuzdadır. Telefon kaybolur, bozulur ya da uygulama silinirse <b>yedeğiniz yoksa veri geri gelmez</b>. Bu bölüm en önemli bölümdür.</p>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 1</span>Elle yedek alın</h3>
+        <ol class="liste">
+          <li><b>Ana sayfa → ☁️ Yedekle</b> kısayoluna ya da <b>Ayarlar → Veri Yedekleme → ⬇️ Yedek Al (İndir)</b>'e dokunun.</li>
+          <li>Açılan <b>paylaşım penceresinden</b> yedeği güvenli bir yere gönderin: kendinize e-posta, Google Drive, WhatsApp "Kendime Mesaj" vb.</li>
+        </ol>
+        <div class="not ipucu"><div>Yedek <b>tek bir .json dosyasıdır</b>: stok, cari, kasa, fatura, dekont ve ayarlarınızın tamamını içerir. Dosya adında tarih ve saat bulunur. En az <b>haftada bir</b> ve önemli işlerden sonra yedek alın; yedeği <b>telefon dışında</b> bir yerde de saklayın.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ayarlar</div>
+          <div class="govde">
+            <div class="m-baslik2" style="margin-top:0">Veri Yedekleme</div>
+            <div style="font-size:8px;color:var(--soluk);margin-bottom:5px">Tüm stok, cari, kasa, fatura ve dekont verilerinizi tek bir dosya olarak indirin.</div>
+            <div class="m-btn">⬇️ Yedek Al (İndir)</div>
+            <div class="m-baslik2">Yedekten Geri Yükleme</div>
+            <div style="font-size:8px;color:var(--soluk);margin-bottom:5px">Daha önce aldığınız yedeği seçerek geri yükleyin. Mevcut verilerin üzerine yazar.</div>
+            <div class="m-btn alt" style="margin-bottom:4px">⬆️ Yedek Dosyası Seç ve Geri Yükle</div>
+            <div class="m-btn alt">📋 Panodaki Yedeği Geri Yükle</div>
+            <span class="pin sol" style="right:6px;top:60px">1</span>
+            <span class="pin sol" style="right:6px;top:140px">2</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Ayarlar: yedek alma ve geri yükleme</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ayarlar</div>
+          <div class="govde">
+            <div class="m-baslik2" style="margin-top:0">Otomatik Yedekleme</div>
+            <div style="font-size:8px;color:var(--soluk);margin-bottom:5px">Seçtiğiniz sıklığa göre yedek, paylaşım penceresi açmadan sessizce alınır.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><div class="m-btn alt">Kapalı</div><div class="m-btn alt" style="background:#E6EDFD;border-color:var(--mavi);color:var(--mavi)">Günlük</div><div class="m-btn alt">Haftalık</div><div class="m-btn alt">Aylık</div></div>
+            <div style="font-size:8px;color:var(--soluk);margin:5px 0">Son otomatik yedek: 14.12.2026 21:05 · Belgeler/DostCariYedek/…</div>
+            <div class="m-btn alt">🔄 Şimdi Otomatik Yedek Al (deneme)</div>
+            <div class="m-baslik2">Yıl Sonu Kapanışı</div>
+            <div style="font-size:8px;color:var(--soluk);margin-bottom:5px">Önce tam yedek alınır, sonra yılın geçmişi temizlenir; stok, bakiye ve kasa devreder.</div>
+            <div class="m-btn kirmizi">📅 Yıl Sonu Kapanışı Yap</div>
+            <span class="pin sol" style="right:6px;top:60px">1</span>
+            <span class="pin sol" style="right:6px;top:128px">2</span>
+            <span class="pin sol" style="right:6px;top:236px">3</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Otomatik yedekleme ve yıl sonu kapanışı</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 2</span>Otomatik yedeği açın</h3>
+        <ol class="liste">
+          <li><b>Ayarlar → Otomatik Yedekleme</b>'de <b>Günlük</b>, <b>Haftalık</b> veya <b>Aylık</b>'ı seçin.</li>
+          <li>Süresi gelince yedek, uygulama açılırken veya tekrar öne geldiğinde <b>sessizce</b> alınır. Android'de <b>Belgeler/DostCariYedek</b> klasörüne ve uygulama içine yazılır.</li>
+          <li>Çalıştığını görmek için <b>🔄 Şimdi Otomatik Yedek Al</b> ile deneyin; son yedeğin tarihi ve yeri altında görünür.</li>
+        </ol>
+        <div class="not uyari"><div>Otomatik yedek de <b>aynı telefondadır</b>. Telefon kaybolursa o da kaybolur; bu yüzden ara sıra yedeği <b>elle alıp başka yere gönderin</b>.</div></div>
+        <div class="not ipucu"><div><b>Yıl Sonu Kapanışı:</b> yılı kapatırken önce tam yedek indirilir; ardından fatura/dekont/hareket geçmişi temizlenir. <b>Stok miktarları, cari bakiyeleri ve her para biriminin kasa bakiyesi</b> yeni yıla devredilir.</div></div>
+      </div>
+    </div>
+
+    <div class="adim">
+      <div>
+        <h3><span class="k">Adım 3</span>Yedekten geri yükleyin</h3>
+        <ol class="liste">
+          <li>Yeni telefonda veya uygulamayı yeniden kurduktan sonra uygulamayı açıp hesap oluşturun.</li>
+          <li><b>Ayarlar → Yedekten Geri Yükleme → ⬆️ Yedek Dosyası Seç ve Geri Yükle</b>'ye dokunup .json yedeğinizi seçin. (Yedeği panoya kopyaladıysanız <b>📋 Panodaki Yedeği Geri Yükle</b> da olur.)</li>
+          <li>Onay penceresini okuyup onaylayın. Veriler yüklenir ve uygulama yeniden açılır.</li>
+        </ol>
+        <div class="not onemli"><div>Geri yükleme, telefondaki <b>mevcut tüm verilerin üzerine yazar</b>. Emin değilseniz önce mevcut durumun yedeğini alın.</div></div>
+      </div>
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Ayarlar</div>
+          <div class="govde" style="background:#dfe3ea">
+            <div class="m-modal-arka">
+              <div class="m-modal"><h4>Yedeği Geri Yükle</h4><div style="font-size:8.5px;color:var(--soluk)">Bu işlem mevcut TÜM verilerin üzerine yazacaktır. Devam edilsin mi?</div>
+                <div class="m-satir" style="margin-top:9px"><div class="m-btn alt" style="flex:1">Vazgeç</div><div class="m-btn" style="flex:1">Evet, Yükle</div></div></div>
+            </div>
+            <span class="pin ust" style="right:46px;top:156px">1</span>
+          </div>
+        </div></div><figcaption>Geri yükleme onayı</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="adim ters">
+      <div class="gorsel">
+        <figure class="telefon" style="margin:0"><div class="cerceve"><div class="ekran">
+          <div class="durum"><span>9:41</span><span>●●● ▮</span></div>
+          <div class="baslik"><div class="geri">←</div>Raporlar</div>
+          <div class="govde">
+            <div class="m-sekme" style="flex-wrap:wrap"><div class="on">Stok</div><div>Cari</div><div>Kasa</div></div>
+            <div class="m-sekme"><div>Stok Hareketleri</div><div>Cari Hareketleri</div></div>
+            <div class="m-satir"><div class="m-girdi" style="flex:1">01.12.2026</div><div class="m-girdi" style="flex:1">31.12.2026</div><div class="m-btn alt" style="padding:5px 6px">Filtrele</div></div>
+            <div class="m-btn alt" style="display:inline-block;margin:6px 0;padding:4px 8px">⋮ Dışa Aktar</div>
+            <div class="m-menu" style="left:10px;top:130px"><div>📄 PDF</div><div>📊 Excel</div><div>📤 Paylaş</div><div style="border:0">🖨️ Yazdır</div></div>
+            <div class="m-oge" style="margin-top:78px;opacity:.55"><div><b>iPhone 13 128GB</b><small>Stok 3 adet</small></div><b>96.000 ₺</b></div>
+            <span class="pin sol" style="right:6px;top:26px">1</span>
+            <span class="pin sol" style="right:6px;top:72px">2</span>
+            <span class="pin sol" style="left:92px;top:152px">3</span>
+          </div>
+          <div class="alt-nav"><div><i>🏠</i>Ana Sayfa</div><div><i>📁</i>Stok</div><div class="arti">+</div><div><i>👥</i>Cari</div><div class="on"><i>📈</i>Raporlar</div></div>
+        </div></div><figcaption>Raporlar ve dışa aktarma</figcaption></figure>
+      </div>
+      <div>
+        <h3><span class="k">Adım 4</span>Excel ve PDF rapor alın</h3>
+        <ol class="liste">
+          <li>Alt menüden <b>Raporlar</b>'a girin. Stok, Cari, Kasa, <b>Stok Hareketleri</b> ve <b>Cari Hareketleri</b> raporları arasında sekmelerle gezinin.</li>
+          <li>Gerekirse <b>tarih aralığı</b> seçip <b>Filtrele</b>'ye dokunun.</li>
+          <li><b>⋮ Dışa Aktar</b>'a dokunup <b>PDF</b>, <b>Excel</b>, <b>Paylaş</b> veya <b>Yazdır</b>'ı seçin. Aynı menü Cari ekstresi, Stok, Kasa ve diğer listelerde de bulunur.</li>
+        </ol>
+        <table class="tablo">
+          <tr><th>Seçenek</th><th>Ne yapar?</th></tr>
+          <tr><td>📄 PDF</td><td>Raporu PDF dosyası olarak telefona kaydeder (İndirilenler/Belgeler).</td></tr>
+          <tr><td>📊 Excel</td><td>.xlsx tablo üretir; muhasebecinize göndermek için idealdir.</td></tr>
+          <tr><td>📤 Paylaş</td><td>Dosyayı WhatsApp, e-posta vb. ile doğrudan gönderir.</td></tr>
+          <tr><td>🖨️ Yazdır</td><td>Yazıcıya gönderir ya da "PDF olarak kaydet" seçeneğiyle PDF yapar.</td></tr>
+        </table>
+        <div class="not uyari"><div>PDF ve Excel bileşenleri ilk kullanımda internetten yüklendiği için bu işlemlerde <b>internet bağlantısı</b> gerekir. Yedekleme ve diğer işlemler internetsiz çalışır.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SSS ============ -->
+<section class="bolum" id="sss">
+  <div class="kart sss">
+    <div class="bolum-baslik"><div class="bolum-no">?</div><h2>Sık Sorulan Sorular</h2></div>
+    <details><summary>İnternet olmadan çalışır mı?</summary><div>Evet. Stok, cari, kasa, fatura, dekont ve yedekleme internetsiz çalışır. Yalnızca PDF/Excel dosyası hazırlama bileşenleri ilk kullanımda internete ihtiyaç duyar.</div></details>
+    <details><summary>Telefonumu değiştirirsem verilerim ne olur?</summary><div>Eski telefonda <b>Yedek Al</b> yapıp dosyayı kendinize gönderin. Yeni telefonda uygulamayı kurup hesap oluşturduktan sonra <b>Ayarlar → Yedekten Geri Yükleme</b> ile yükleyin.</div></details>
+    <details><summary>Yanlış girdiğim faturayı nasıl düzeltirim?</summary><div>Cari ekstresinden ya da <b>İşlemler → Faturalar</b>'dan faturaya dokunun, ayrıntı ekranında <b>düzenle</b>'yi seçin. Kaydedince stok, cari bakiyesi ve kasa otomatik yeniden hesaplanır. Silerseniz etkileri de geri alınır.</div></details>
+    <details><summary>Cariyi neden silemiyorum?</summary><div>Hareketi olan cariler silinemez. Önce hareketlerini silmeniz gerekir. Bakiyesi olan bir cariyi silmeden önce uygulama sizi uyarır.</div></details>
+    <details><summary>Cari bakiyesindeki "B" ve "A" ne demek?</summary><div><b>B = Borçlu</b> (cari size borçlu), <b>A = Alacaklı</b> (siz cariye borçlusunuz).</div></details>
+    <details><summary>Kasa bakiyem neden dolar ve euro ayrı görünüyor?</summary><div>Her para birimi ayrı bir kasa gibi tutulur. Böylece 100 $ ile 100 ₺ birbirine karışmaz; hangi birimde işlem yaptıysanız kasaya o birimde işlenir.</div></details>
+    <details><summary>Şifremi ve kurtarma kodumu kaybettim.</summary><div>Giriş ekranında <b>Şifremi unuttum / Hesabı sıfırla → Hesabı Tamamen Sıfırla</b>'yı seçip yeni kullanıcı adı ve şifre oluşturabilirsiniz. Bu işlem yalnızca giriş bilgilerinizi sıfırlar, verilerinizi silmez.</div></details>
+    <details><summary>Bilgisayardan bağlanamıyorum.</summary><div>Şunlara bakın: ① Telefon ve bilgisayar <b>aynı ağda</b> mı? ② Adresi <b>aynen</b> (:8080 dahil) yazdınız mı? ③ Telefondaki uygulama <b>açık</b> mı ve Ayarlar'da <b>"Sunucu çalışıyor"</b> yazıyor mu? ④ Bazı ağlar cihazların birbirini görmesini engeller (misafir ağı vb.); telefonun kendi hotspot'unu deneyin.</div></details>
+    <details><summary>Kameram barkodu okumuyor.</summary><div>Kamera iznini verdiğinizden emin olun, barkodu düz ve aydınlık tutun, el fenerini açın. Olmazsa barkodu elle yazabilirsiniz.</div></details>
+    <details><summary>Görünümü (renk, yazı boyutu) değiştirebilir miyim?</summary><div>Evet. <b>Ayarlar → Görünüm</b> bölümünden renk teması, yazı boyutu, yazı tipi ve tam ekran seçeneklerini değiştirebilirsiniz.</div></details>
+  </div>
+  <div class="alt-bilgi">DostCari Muhasebe · Kullanım Kılavuzu · Ekran görüntüleri anlatım amaçlı çizimlerdir; sürümünüze göre küçük farklar olabilir.</div>
+</section>
+
+</main>
+
+<script>
+/* Üst menüde görünen bölümü vurgula */
+(function(){
+  var linkler = [].slice.call(document.querySelectorAll('#menu a'));
+  var bolumler = linkler.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function guncelle(){
+    var y = window.scrollY + 120, aktif = -1;
+    bolumler.forEach(function(b,i){ if (b && b.offsetTop <= y) aktif = i; });
+    linkler.forEach(function(a,i){ a.classList.toggle('aktif', i === aktif); });
+    var el = linkler[aktif]; if (el && el.scrollIntoView) { var m = document.getElementById('menu'); m.scrollLeft = el.offsetLeft - 40; }
+  }
+  window.addEventListener('scroll', guncelle, {passive:true}); guncelle();
+  /* Yazdırırken SSS cevaplarının görünmesi için açık tut */
+  window.addEventListener('beforeprint', function(){ [].forEach.call(document.querySelectorAll('details'), function(d){ d.setAttribute('open',''); }); });
+})();
+</script>
+</body>
+</html>
