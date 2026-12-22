@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kullanım Koşulları &amp; Yasal Uyarı | Dost Cari&amp;Muhasebe</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --border:#334155; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; padding:20px 14px 48px; }
+    .container { max-width:820px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px 22px; }
+    .top-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:20px; }
+    h1 { font-size:1.4rem; margin:0; color:#fff; }
+    .lang-btns { display:flex; gap:6px; }
+    .lang-btn { background:transparent; color:var(--text); border:1px solid var(--border); padding:6px 12px; border-radius:8px; cursor:pointer; font-weight:600; font-size:0.85rem; }
+    .lang-btn.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    h2 { font-size:1.08rem; color:var(--accent); margin-top:22px; margin-bottom:8px; }
+    p, li { color:#e2e8f0; font-size:0.95rem; }
+    ul { padding-left:20px; }
+    .alert-box { background:rgba(245,158,11,0.12); border-left:4px solid #f59e0b; padding:12px 14px; border-radius:8px; margin:16px 0; font-size:0.92rem; }
+    .meta, .footer { color:var(--muted); font-size:0.84rem; }
+    .footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--border); text-align:center; }
+    a { color:var(--accent); text-decoration:none; }
+    [data-lang="en"] { display:none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div>
+        <h1 data-lang="tr">Kullanım Koşulları ve Yasal Uyarı</h1>
+        <h1 data-lang="en">Terms of Use &amp; Legal Disclaimer</h1>
+        <div class="meta">Dost Cari&amp;Muhasebe · Aralık / December 2026</div>
+      </div>
+      <div class="lang-btns">
+        <button class="lang-btn active" id="btn-tr" onclick="setLang('tr')">🇹🇷 Türkçe</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
+      </div>
+    </div>
+    <div data-lang="tr">
+      <div class="alert-box"><strong>Önemli Bilgilendirme:</strong> Dost Cari&amp;Muhasebe tamamen cihazınızda çevrimdışı (sunucusuz) çalışan bir <strong>ön muhasebe ve ticari takip</strong> uygulamasıdır. Uygulamayı yükleyerek ve kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.</div>
+      <h2>1. Hizmetin Kapsamı ve Ön Muhasebe Niteliği</h2>
+      <p>Dost Cari&amp;Muhasebe; cari hesap, stok, fatura, dekont, çek/senet, kasa ve planlı ödeme takibi amacıyla geliştirilmiş bir ön muhasebe yazılımıdır. Bu uygulama <strong>Gelir İdaresi Başkanlığı (GİB) veya ilgili resmi vergi otoriteleri nezdinde e-Fatura, e-Arşiv, e-Defter veya resmi mali beyanname yerine geçmez.</strong> Resmi vergi ve muhasebe yükümlülükleriniz için mali müşavirinize danışmanız gerekmektedir.</p>
+      <h2>2. Veri Saklama, Yedekleme ve Cihaz Sorumluluğu</h2>
+      <ul>
+        <li><strong>Yerel Depolama:</strong> Uygulamaya girdiğiniz tüm ticari veriler yalnızca kendi mobil cihazınızın yerel veritabanında saklanır; geliştiriciye ait hiçbir bulut sunucuya aktarılmaz.</li>
+        <li><strong>Yedekleme Sorumluluğu:</strong> Düzenli olarak dışa aktarma (JSON/yedek dosyası oluşturma) ve bu yedekleri cihaz dışı güvenli bir ortamda (Google Drive, bilgisayar, harici bellek vb.) saklama sorumluluğu <strong>tamamen kullanıcıya aittir.</strong></li>
+        <li><strong>Veri Kaybı Halleri:</strong> Cihazın arızalanması, kaybolması, çalınması, sıfırlanması veya uygulamanın kullanıcı tarafından cihazdan silinmesi durumunda oluşabilecek veri, bakiye ve kayıt kayıplarından geliştirici sorumlu tutulamaz.</li>
+      </ul>
+      <h2>3. Hesap Güvenliği, Şifre ve Kurtarma Kodu</h2>
+      <p>Uygulama çevrimdışı çalıştığı için geliştiricinin kullanıcı şifrelerine veya verilerine erişimi bulunmamaktadır. Hesap oluşturma sırasında verilen <strong>Kurtarma Kodu</strong> ve belirlenen <strong>Güvenlik Sorusu</strong> kullanıcı tarafından saklanmalıdır. Hem şifrenin hem de kurtarma kodunun kaybedilmesi halinde geliştirici tarafından şifre sıfırlama işlemi yapılamaz.</p>
+      <h2>4. Yerel Ağ (Wi-Fi) Erişimi</h2>
+      <p>Yerel ağ üzerinden bilgisayar tarayıcısı ile erişim özelliği yalnızca kullanıcının kendi yerel ağı (LAN/Wi-Fi) içinde çalışır. Ağ güvenliği ve yerel ağ PIN koruması belirleme sorumluluğu kullanıcıya aittir.</p>
+      <h2>5. Kişisel Verilerin Korunması (KVKK)</h2>
+      <p>Kullanıcının uygulama içerisine kaydettiği üçüncü kişilere (müşteri, tedarikçi vb.) ait isim, telefon, adres ve ticari bilgilerin veri sorumlusu <strong>uygulamanın kullanıcısıdır.</strong> Geliştirici bu verilere erişmez, işlemez veya üçüncü taraflarla paylaşmaz.</p>
+      <h2>6. Sorumluluk Sınırı</h2>
+      <p>Yazılım "olduğu gibi" (as-is) sunulmaktadır. Geliştirici; uygulamanın kullanımından veya kullanılamamasından kaynaklanabilecek dolaylı zararlardan, kâr kaybından, ticari iş kesintilerinden veya kullanıcı kaynaklı yedekleme eksikliğinden doğan veri kayıplarından hukuken sorumlu değildir.</p>
+      <h2>7. İletişim</h2>
+      <p>Kullanım koşulları ve teknik destek talepleriniz için: <strong><a href="mailto:byimran66@gmail.com">byimran66@gmail.com</a></strong></p>
+    </div>
+    <div data-lang="en">
+      <div class="alert-box"><strong>Important Notice:</strong> Dost Cari&amp;Muhasebe is an offline-first (serverless) <strong>preliminary accounting and business tracking</strong> application. By installing and using the app, you agree to the terms below.</div>
+      <h2>1. Scope of Service &amp; Preliminary Accounting Notice</h2>
+      <p>Dost Cari&amp;Muhasebe is designed for tracking accounts, inventory, invoices, vouchers, checks/notes, cash, and scheduled payments. This software <strong>does not replace official government tax filings, certified e-Invoices, or statutory accounting books</strong> required by tax authorities.</p>
+      <h2>2. Data Storage, Backup &amp; Device Responsibility</h2>
+      <ul>
+        <li><strong>Local Storage Only:</strong> All business records are stored exclusively on your device's local database and are never uploaded to developer servers.</li>
+        <li><strong>User Backup Obligation:</strong> Exporting regular backups and storing them safely outside the device (cloud drive, PC, external storage) is <strong>solely the user's responsibility.</strong></li>
+        <li><strong>Data Loss:</strong> The developer shall not be held liable for any data or record loss resulting from device failure, loss, theft, factory reset, or app uninstallation.</li>
+      </ul>
+      <h2>3. Account Security, Password &amp; Recovery Code</h2>
+      <p>Because the app operates offline, the developer has no access to user passwords or stored records. Users must securely store the <strong>Recovery Code</strong> and <strong>Security Question</strong> created during setup.</p>
+      <h2>4. Local Network (Wi-Fi) Access</h2>
+      <p>Local desktop browser access operates strictly within your own Wi-Fi/LAN network. Securing the network and setting a local PIN is the user's responsibility.</p>
+      <h2>5. Data Privacy &amp; Controller Responsibility</h2>
+      <p>The user is the sole data controller regarding any third-party customer or supplier details entered into the app. The developer does not access or share such records.</p>
+      <h2>6. Limitation of Liability</h2>
+      <p>The software is provided "as is" without warranties of any kind. The developer shall not be liable for indirect damages, loss of profits, business interruption, or data loss arising from lack of user backups.</p>
+      <h2>7. Contact</h2>
+      <p>For questions or support: <strong><a href="mailto:byimran66@gmail.com">byimran66@gmail.com</a></strong></p>
+    </div>
+    <div class="footer"><a href="gizlilik-politikasi.html">Gizlilik Politikası / Privacy Policy</a> · <a href="kullanim-kilavuzu.html">Kullanım Kılavuzu / User Guide</a></div>
+  </div>
+  <script>
+    function setLang(l){document.querySelectorAll('[data-lang]').forEach(e=>{e.style.display=e.getAttribute('data-lang')===l?'block':'none';});document.getElementById('btn-tr').classList.toggle('active',l==='tr');document.getElementById('btn-en').classList.toggle('active',l==='en');}
+  </script>
+</body>
+</html>
