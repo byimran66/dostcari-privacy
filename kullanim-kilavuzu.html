@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dost Cari&amp;Muhasebe — Kullanım Kılavuzu / User Guide</title>
+<style>
+:root{--bg:#0A1020;--panel:#111A2E;--panel2:#16213E;--line:#243252;--txt:#E6EAF2;--mut:#9AA6BD;--gold:#E8A33D;--blue:#5B8DEF;--green:#3DBE8B;--red:#E5675F;--violet:#9B7BEA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;font-size:15.5px}
+body[data-l="tr"] .en{display:none!important}
+body[data-l="en"] .tr{display:none!important}
+header{background:linear-gradient(135deg,#070C18,#101B38 55%,#1B2C5C);border-bottom:1px solid var(--line);padding:34px 20px 40px;position:relative}
+.hin{max-width:1060px;margin:auto;display:flex;align-items:center;gap:18px}
+.logo{width:68px;height:68px;border-radius:18px;background:linear-gradient(145deg,#1E2F63,#0D1530);border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:30px;letter-spacing:-1px;flex:none}
+header h1{margin:0;font-size:29px;letter-spacing:.2px}
+header h1 em{color:var(--gold);font-style:normal}
+header p{margin:5px 0 0;color:var(--mut)}
+.lang{position:absolute;top:16px;right:18px;display:flex;gap:8px}
+.lang button{background:transparent;color:var(--txt);border:1px solid var(--gold);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:600}
+.lang button.on{background:var(--gold);color:#0A1020}
+main{max-width:1060px;margin:-18px auto 50px;padding:0 14px;display:grid;gap:20px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.toc h3{margin:0 0 12px;color:var(--gold);font-size:16px;letter-spacing:.4px;text-transform:uppercase}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tg a{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;color:var(--txt);text-decoration:none;font-weight:600;font-size:14px}
+.tg a:hover{border-color:var(--gold)}
+.tg a b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#0A1020;font-size:13px;flex:none}
+section.card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:18px;padding:26px}
+h2{margin:0 0 6px;font-size:24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h2 .n{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:var(--gold);color:#0A1020;font-size:17px;font-weight:800}
+h3.s{margin:26px 0 8px;font-size:18px;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:6px}
+p{margin:8px 0}
+.lead{color:var(--mut);margin:0 0 6px}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.steps{list-style:none;padding:0;display:grid;gap:9px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 50px;margin:0}
+.steps li::before{content:counter(st);position:absolute;left:12px;top:10px;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.box{border-radius:12px;padding:11px 15px;margin:14px 0;border-left:5px solid}
+.tip{background:#2A2414;border-color:var(--gold)}
+.warn{background:#2D1818;border-color:var(--red)}
+.ok{background:#12281F;border-color:var(--green)}
+.ex{background:#141F3B;border-color:var(--blue)}
+.box b.t{display:block;margin-bottom:3px}
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th{background:#1B2A52;color:var(--gold);text-align:left;padding:10px 12px;font-weight:700}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:#0F182B}
+td.num,th.num{text-align:right;white-space:nowrap}
+code{background:#0A1020;border:1px solid var(--line);padding:1px 7px;border-radius:6px;color:#F5C97A;font-size:.9em}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+footer{max-width:1060px;margin:0 auto 40px;padding:0 14px;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:640px){h2{font-size:20px}header h1{font-size:22px}.logo{width:54px;height:54px;font-size:24px}.lang{position:static;margin:14px auto 0;justify-content:center}.hin{flex-direction:column;text-align:center}}
+@media print{body{background:#fff;color:#111}header,.toc,section.card,.box,.tw,.steps li{background:#fff!important;color:#111!important;border-color:#bbb!important}.lang{display:none}th{background:#ddd!important;color:#000!important}h2,h3.s,.toc h3{color:#000!important}tbody tr:nth-child(even) td{background:#f4f4f4!important}}
+</style>
+</head>
+<body data-l="tr">
+<header>
+  <div class="lang"><button id="bTr" class="on" onclick="L('tr')">🇹🇷 Türkçe</button><button id="bEn" onclick="L('en')">🇬🇧 English</button></div>
+  <div class="hin">
+    <div class="logo">D</div>
+    <div>
+      <h1>Dost <em>Cari&amp;Muhasebe</em></h1>
+      <p class="tr">Kullanım Kılavuzu — telefon ve bilgisayar dükkânları için çevrimdışı stok, cari, kasa ve teknik servis yönetimi</p>
+      <p class="en">User Guide — offline inventory, accounts, cash box and repair-service management for phone and computer shops</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<nav class="toc">
+  <h3 class="tr">İçindekiler</h3><h3 class="en">Contents</h3>
+  <div class="tg">
+    <a href="#s1"><b>1</b><span class="tr">Başlangıç, Güvenlik, Yedekleme</span><span class="en">Start, Security, Backup</span></a>
+    <a href="#s2"><b>2</b><span class="tr">Kasa, Cari ve Kâr Mantığı</span><span class="en">Cash, Accounts &amp; Profit</span></a>
+    <a href="#s3"><b>3</b><span class="tr">Teknik Servis</span><span class="en">Repair Service</span></a>
+    <a href="#s4"><b>4</b><span class="tr">Barkod ve Etiket Yazıcısı</span><span class="en">Barcodes &amp; Label Printer</span></a>
+    <a href="#s5"><b>5</b><span class="tr">Planlı Ödeme, Çek/Senet, Yıl Sonu</span><span class="en">Planned Items, Cheques, Year-End</span></a>
+  </div>
+</nav>
+
+<!-- ===================== 1 ===================== -->
+<section class="card" id="s1">
+  <h2><span class="n">1</span><span class="tr">Hızlı Başlangıç, Hesap Güvenliği ve Yedekleme</span><span class="en">Quick Start, Account Security and Backup</span></h2>
+
+  <h3 class="s tr">Çevrimdışı (cihaz içi) çalışma</h3><h3 class="s en">Offline (on-device) operation</h3>
+  <p class="tr">Dost Cari&amp;Muhasebe internet olmadan çalışır. Stok, cari, kasa, fatura, servis ve tüm ayarlarınız <b>yalnızca bu cihazın içinde</b> saklanır; bulut veya sunucuya gönderilmez. Bu sizin verinizin gizliliğini korur, ancak sorumluluk da sizdedir: uygulama verisini silerseniz, uygulamayı kaldırırsanız ya da telefon bozulursa, <b>yedeğiniz yoksa veriler geri getirilemez.</b></p>
+  <p class="en">Dost Cari&amp;Muhasebe works without internet. Inventory, accounts, cash box, invoices, service records and all settings are stored <b>only on this device</b>; nothing is sent to a cloud or server. This protects your privacy, but responsibility is yours: if you clear app data, uninstall the app or lose the phone, <b>the data cannot be recovered without a backup.</b></p>
+
+  <h3 class="s tr">Şifre, kurtarma kodu ve güvenlik sorusu</h3><h3 class="s en">Password, recovery code and security question</h3>
+  <ol class="steps tr">
+    <li>İlk açılışta bir <b>kullanıcı adı</b> ve <b>şifre</b> belirleyin.</li>
+    <li>Uygulama size bir <b>kurtarma kodu</b> gösterir. Bunu bir kâğıda yazıp güvenli bir yerde saklayın; şifrenizi unutursanız giriş ekranında bu kodla yeni şifre belirleyebilirsiniz.</li>
+    <li>Bir <b>güvenlik sorusu</b> ve cevabı kaydedin; kurtarma kodunu da kaybederseniz ikinci yol budur.</li>
+    <li>Cihazınız destekliyorsa giriş için parmak izi / ekran kilidi de kullanılabilir.</li>
+  </ol>
+  <ol class="steps en">
+    <li>On first launch choose a <b>username</b> and <b>password</b>.</li>
+    <li>The app shows a <b>recovery code</b>. Write it down and keep it safe; if you forget your password you can set a new one with this code on the login screen.</li>
+    <li>Save a <b>security question</b> and answer; this is the second way back in if the recovery code is lost.</li>
+    <li>If your device supports it, fingerprint / screen-lock login can also be used.</li>
+  </ol>
+  <div class="box warn"><b class="t tr">Hatalı deneme koruması</b><b class="t en">Failed-attempt protection</b>
+    <span class="tr">Şifre, kurtarma kodu veya güvenlik sorusu üst üste 5 kez yanlış girilirse uygulama bir süre bekletir (30 saniyeden başlar, her seferinde uzar, en fazla 30 dakika).</span>
+    <span class="en">After 5 wrong attempts at the password, recovery code or security question the app makes you wait (starting at 30 seconds, growing each time, up to 30 minutes).</span></div>
+
+  <h3 class="s tr">Yedek alma ve geri yükleme (JSON)</h3><h3 class="s en">Backup and restore (JSON)</h3>
+  <p class="tr">Tüm veriler tek bir <code>.json</code> dosyasına yedeklenir. Yedek dosyası işletme verilerinizin tamamını içerir; güvenli bir yerde (bilgisayar, flash bellek, şifreli bulut) saklayın ve başkalarıyla paylaşmayın.</p>
+  <p class="en">All data is backed up into a single <code>.json</code> file. The file contains all of your business data; keep it somewhere safe (computer, USB drive, encrypted cloud) and do not share it.</p>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">İşlem</th><th class="en">Action</th><th class="tr">Nerede / Nasıl</th><th class="en">Where / How</th></tr></thead>
+    <tbody>
+    <tr><td class="tr"><b>Yedek Al</b></td><td class="en"><b>Create backup</b></td><td class="tr">Ayarlar → Veri Yedekleme → <b>⬇️ Yedek Al (İndir)</b>. Dosyayı Dosyalar/İndirilenler'e kaydedin veya paylaşın.</td><td class="en">Settings → Data Backup → <b>⬇️ Create Backup (Download)</b>. Save the file to Files/Downloads or share it.</td></tr>
+    <tr><td class="tr"><b>Geri Yükle</b></td><td class="en"><b>Restore</b></td><td class="tr">Ayarlar → Yedekten Geri Yükleme → <b>⬆️ Yedek Dosyası Seç ve Geri Yükle</b> (veya <b>📋 Panodaki Yedeği Geri Yükle</b>). <u>Mevcut verilerin üzerine yazar.</u></td><td class="en">Settings → Restore → <b>⬆️ Choose Backup File and Restore</b> (or <b>📋 Restore Backup from Clipboard</b>). <u>It overwrites current data.</u></td></tr>
+    <tr><td class="tr"><b>Otomatik Yedek</b></td><td class="en"><b>Automatic backup</b></td><td class="tr">Kapalı / Günlük / Haftalık / Aylık seçin. Uygulama açılışında, geri dönüşte ve açıkken 30 dakikada bir kontrol edilir; süre gelince sessizce kaydedilir. Android'de dosya <code>Belgeler/DostCariYedek</code> klasörüne <code>DostCari-OtoYedek-…json</code> adıyla yazılır.</td><td class="en">Choose Off / Daily / Weekly / Monthly. The app checks at launch, on return and every 30 minutes while open, and saves silently when due. On Android the file goes to <code>Documents/DostCariYedek</code> as <code>DostCari-OtoYedek-….json</code>.</td></tr>
+    </tbody></table></div>
+  <div class="box ok"><b class="t tr">Eski yedeklerle uyumluluk</b><b class="t en">Compatibility with old backups</b>
+    <span class="tr">Önceki sürümlerde alınmış yedekler yeni sürümde de yüklenir. Geri yükleme sırasında <b>mevcut kullanıcı adı, şifre, kurtarma kodu ve güvenlik sorusu korunur</b>; yedekteki eski bilgiler bunları değiştirmez.</span>
+    <span class="en">Backups taken with earlier versions load in newer versions. During a restore the <b>current username, password, recovery code and security question are kept</b>; old values in the backup never replace them.</span></div>
+  <div class="box tip"><b class="t tr">Öneri</b><b class="t en">Recommendation</b><span class="tr">Haftalık otomatik yedeği açın ve ayda bir yedeği bilgisayarınıza da kopyalayın. Yıl sonu kapanışından, büyük toplu düzenlemelerden ve telefon değişiminden önce mutlaka elle yedek alın.</span><span class="en">Turn on weekly automatic backup and copy a backup to your computer monthly. Always take a manual backup before year-end closing, large bulk edits and changing phones.</span></div>
+
+  <h3 class="s tr">Yerel ağ (Wi-Fi) üzerinden bilgisayardan erişim ve PIN</h3><h3 class="s en">Computer access over the local network (Wi-Fi) and PIN</h3>
+  <p class="tr">Telefondaki uygulama, aynı Wi-Fi/Hotspot ağındaki bilgisayarın tarayıcısından kullanılabilir. Veri yine telefondadır; bilgisayar tarayıcısı telefondan veriyi çeker, yaptığınız değişiklikleri telefona geri gönderir ve yaklaşık 15 saniyede bir eşitler.</p>
+  <p class="en">The app on your phone can be used from a computer browser on the same Wi-Fi/Hotspot network. The data still lives on the phone; the browser pulls it from the phone, sends your changes back and syncs about every 15 seconds.</p>
+  <ol class="steps tr">
+    <li>Telefon ve bilgisayarı <b>aynı Wi-Fi'a</b> bağlayın (veya telefonun hotspot'una bağlanın).</li>
+    <li>Telefonda <b>Ayarlar → Uzaktan Erişim</b> bölümünü açın; orada gösterilen adresi (örn. <code>http://192.168.1.25:8080</code>) görün ve <b>4 haneli PIN Kodu</b>'nu belirleyin (aynı yerden değiştirilir veya kaldırılır).</li>
+    <li>Bilgisayarda tarayıcıya bu adresi yazın, PIN'i girin.</li>
+    <li>İşiniz bitince tarayıcıyı kapatın. Telefon uygulaması çalışır durumda olmalıdır.</li>
+  </ol>
+  <ol class="steps en">
+    <li>Connect phone and computer to the <b>same Wi-Fi</b> (or join the phone's hotspot).</li>
+    <li>On the phone open <b>Settings → Remote Access</b>; you will see the address (e.g. <code>http://192.168.1.25:8080</code>) and set the <b>4-digit PIN code</b> (changed or removed from the same place).</li>
+    <li>On the computer type the address into the browser and enter the PIN.</li>
+    <li>Close the browser when done. The phone app must be running.</li>
+  </ol>
+  <div class="box warn"><b class="t tr">Güvenlik</b><b class="t en">Security</b><span class="tr"><b>PIN belirlemezseniz aynı ağdaki herkes verilerinize erişebilir — mutlaka PIN belirleyin.</b> Erişim yalnızca aynı yerel ağdaki cihazlar içindir; PIN belirlenmişse her istek PIN ile doğrulanır. PIN'i kimseyle paylaşmayın, ortak/halka açık Wi-Fi'da bu özelliği kullanmayın ve işiniz bitince PIN'i değiştirmeyi düşünün.</span><span class="en"><b>If you do not set a PIN, anyone on the same network can reach your data — always set a PIN.</b> Access is only for devices on the same local network; when a PIN is set every request is checked against it. Never share the PIN, do not use this feature on shared/public Wi-Fi, and consider changing the PIN afterwards.</span></div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="card" id="s2">
+  <h2><span class="n">2</span><span class="tr">Ödeme Yöntemleri, Kasa, Cari ve Kazanç (Net Kâr) Mantığı</span><span class="en">Payment Methods, Cash Box, Accounts and Profit Logic</span></h2>
+  <p class="lead tr">Temel kural: <b>stok ve cari işlem anında</b> değişir; <b>kasa / banka / POS ise yalnızca gerçekten para girdiğinde ya da çıktığında</b> değişir.</p>
+  <p class="lead en">Core rule: <b>stock and the customer account change at the moment of the transaction</b>; the <b>cash box / bank / POS change only when money actually moves</b>.</p>
+
+  <h3 class="s tr">Peşin ve Vadeli / Veresiye işlemler</h3><h3 class="s en">Cash vs. Credit (on account) transactions</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="tr">Peşin</th><th class="en">Cash</th><th class="tr">Vadeli / Veresiye</th><th class="en">Credit / On account</th></tr></thead>
+    <tbody>
+    <tr><td class="tr"><b>Stok</b></td><td class="en"><b>Stock</b></td><td colspan="2" class="tr">Satışta düşer, alışta artar — peşin de vadeli de işlem anında.</td><td colspan="2" class="en">Falls on sale, rises on purchase — at the transaction, cash or credit alike.</td></tr>
+    <tr><td class="tr"><b>Cari bakiye</b></td><td class="en"><b>Account balance</b></td><td class="tr">Borç ve alacak birlikte yazılır, bakiye değişmez.</td><td class="en">Debit and credit are posted together; balance unchanged.</td><td class="tr">Tutar müşterinin borcuna eklenir (alışta tedarikçi alacağına).</td><td class="en">The amount is added to the customer's debt (to the supplier's credit on purchases).</td></tr>
+    <tr><td class="tr"><b>Kasa / Banka</b></td><td class="en"><b>Cash / Bank</b></td><td class="tr">Seçilen hesaba hemen giriş (alışta çıkış).</td><td class="en">Immediate entry (exit on purchase) in the chosen account.</td><td class="tr">Değişmez; tahsilat/ödeme yapıldığında o tutar kadar hareket eder.</td><td class="en">Unchanged; moves only by the amount collected/paid later.</td></tr>
+    <tr><td class="tr"><b>Kâr</b></td><td class="en"><b>Profit</b></td><td class="tr">Satış anında tamamı yazılır.</td><td class="en">Recognised in full at the sale.</td><td class="tr">Tahsilat ilerledikçe, maliyet kuralıyla (aşağıda).</td><td class="en">As collections come in, using the cost-recovery rule (below).</td></tr>
+    </tbody></table></div>
+  <p class="tr"><b>Kural hangi modüllerde geçerli?</b> Fatura, Hızlı Satış / Gelir ve Teknik Servis aynı mantıkla çalışır. Hızlı Satış'ta "Kasaya etkisi" seçeneği, Faturada "Peşin / Vadeli" seçimi, Teknik Servis'te ise tahsilatın servis kartından yapılması kasayı hareket ettirir. Servis ücreti, kayıt <b>Tamamlandı</b> veya <b>Teslim Edildi</b> olunca cari borca yazılır ve parçalar o anda stoktan düşer.</p>
+  <p class="en"><b>Which modules follow this rule?</b> Invoices, Quick Sale / Income and Repair Service all work the same way. In Quick Sale the "Cash box effect" option, in Invoices the "Cash / Credit" choice, and in Repair Service collecting a payment on the service card is what moves the cash box. The service fee is posted to the customer's debt, and parts leave stock, when the record becomes <b>Completed</b> or <b>Delivered</b>.</p>
+
+  <h3 class="s tr">Kısmi tahsilat / ödeme ve maliyet kurtarma kuralı</h3><h3 class="s en">Partial payments and the cost-recovery rule</h3>
+  <p class="tr">Veresiye bir satışta henüz para almadığınız için kâr da "kazanılmış" sayılmaz. Uygulama önce <b>ürün / parça maliyetini</b> geri alır; maliyet çıkarıldıktan sonra gelen her tahsilatta kâr, aldığınız oranda Kazanç raporuna yazılır.</p>
+  <p class="en">On a credit sale you have not been paid yet, so the profit is not "earned". The app first lets you <b>recover the product / part cost</b>; once the cost is covered, every further collection recognises profit proportionally in the Earnings report.</p>
+  <div class="box ex"><b class="t tr">Örnek — Veresiye hızlı satış</b><b class="t en">Example — On-account quick sale</b>
+    <span class="tr">Bir telefon <b>1.000 ₺</b>'ye veresiye satıldı, maliyeti <b>600 ₺</b> (beklenen kâr 400 ₺). Müşteri parça parça öder:</span>
+    <span class="en">A phone is sold on account for <b>1,000</b>, cost <b>600</b> (expected profit 400). The customer pays in instalments:</span></div>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Toplam tahsilat</th><th class="en">Total collected</th><th class="num tr">Kazanç raporundaki kâr</th><th class="num en">Profit in Earnings report</th><th class="tr">Açıklama</th><th class="en">Why</th></tr></thead>
+    <tbody>
+    <tr><td>0</td><td class="num">0</td><td class="tr">Henüz hiçbir şey tahsil edilmedi.</td><td class="en">Nothing collected yet.</td><td></td></tr>
+    <tr><td>500</td><td class="num">0</td><td class="tr">Alınan 500 ₺ hâlâ 600 ₺'lik maliyeti kurtarıyor.</td><td class="en">The 500 collected still goes toward the 600 cost.</td><td></td></tr>
+    <tr><td>700</td><td class="num">100</td><td class="tr">Maliyet (600) kurtarıldı, aşan 100 ₺ kâr.</td><td class="en">Cost (600) recovered; the extra 100 is profit.</td><td></td></tr>
+    <tr><td>1.000</td><td class="num">400</td><td class="tr">Tamamı tahsil edildi, 400 ₺ kâr tamam.</td><td class="en">Fully collected; the full 400 profit.</td><td></td></tr>
+    </tbody></table></div>
+  <div class="box ex"><b class="t tr">Örnek — Teknik servis</b><b class="t en">Example — Repair service</b>
+    <span class="tr">Servis ücreti <b>500 ₺</b>, kullanılan parçanın maliyeti <b>100 ₺</b> (net kâr 400 ₺). Müşteri hiç ödemediyse rapor kâr göstermez; 100 ₺ ödeyince hâlâ 0 ₺; toplam 300 ₺ ödeyince <b>200 ₺</b>; 500 ₺ ödeyince <b>400 ₺</b> kâr görünür.</span>
+    <span class="en">Service fee <b>500</b>, part cost <b>100</b> (net profit 400). If the customer has paid nothing the report shows no profit; after 100 still 0; after a total of 300 it shows <b>200</b>; after 500 it shows <b>400</b>.</span></div>
+  <div class="box tip"><b class="t tr">İade ve kâr</b><b class="t en">Returns and profit</b><span class="tr">Satış iadesi, iade edilen kalemlerin kârını kazançtan düşer. Peşin iade (kasadan para çıkışı) tam düşer; veresiye iade (müşterinin borcundan düşülen) ise o müşteriden o ana kadar kâra yazılmış tutarı aşmaz — yani tahsil edilmemiş bir satışın iadesi kârı eksiye çekmez.</span><span class="en">A sales return deducts the returned items' profit. A cash refund is deducted in full; a credit return (taken off the customer's debt) never exceeds the profit already recognised for that customer — so returning an unpaid sale cannot push profit negative.</span></div>
+
+  <h3 class="s tr">Ödeme yöntemi farkları</h3><h3 class="s en">Payment method differences</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Yöntem</th><th class="en">Method</th><th class="tr">Hangi hesap etkilenir?</th><th class="en">Which account is affected?</th><th class="tr">Cari</th><th class="en">Account</th></tr></thead>
+    <tbody>
+    <tr><td>💵 <span class="tr">Nakit Kasa</span><span class="en">Cash box</span></td><td class="tr">Nakit kasa bakiyesi (giriş/çıkış).</td><td class="en">Cash box balance (in/out).</td><td class="tr">Tahsilat borcu, ödeme alacağı kapatır.</td><td class="en">Collection settles debt; payment settles credit.</td></tr>
+    <tr><td>🏦 <span class="tr">Banka Havale / EFT</span><span class="en">Bank transfer / EFT</span></td><td class="tr">Seçtiğiniz banka hesabı (hem giriş hem çıkış).</td><td class="en">The bank account you pick (both in and out).</td><td class="tr">Aynı.</td><td class="en">Same.</td></tr>
+    <tr><td>💳 <span class="tr">POS / Kart Tahsilatı</span><span class="en">POS / Card collection</span></td><td class="tr">Yalnızca tahsilatta; POS'a açık banka hesabı.</td><td class="en">Collections only; a bank account enabled for POS.</td><td class="tr">Aynı.</td><td class="en">Same.</td></tr>
+    <tr><td>📒 <span class="tr">Veresiye</span><span class="en">On account</span></td><td class="tr"><b>Hiçbiri</b> — para hareketi yok.</td><td class="en"><b>None</b> — no money moves.</td><td class="tr">Tutar müşteri bakiyesine yazılır; sonra tahsil edilir.</td><td class="en">Amount goes onto the customer balance; collected later.</td></tr>
+    <tr><td>📄 <span class="tr">Çek / Senet</span><span class="en">Cheque / Note</span></td><td class="tr">Önce <b>portföy</b>; tahsil edilince kasa/bankaya aktarılır.</td><td class="en">First the <b>portfolio</b>; moves to cash/bank when collected.</td><td class="tr">Alındığında cari alacağı kapanır; karşılıksız çıkarsa geri açılır.</td><td class="en">Settles the account on receipt; reopened if it bounces.</td></tr>
+    </tbody></table></div>
+  <p class="tr">Ayarlar → Banka Hesapları'ndan hesaplarınızı tanımlayın; Kasa ekranı her hesabın bakiyesini ayrı gösterir. Banka veya POS seçeneğinde hesap seçmeniz gerekir.</p>
+  <p class="en">Define your accounts under Settings → Bank Accounts; the Cash screen shows each account's balance separately. Bank and POS options require you to pick an account.</p>
+
+  <h3 class="s tr">Dövizli işlemler ve sabit kur (<code>cariKuru</code>)</h3><h3 class="s en">Foreign-currency transactions and fixed rate (<code>cariKuru</code>)</h3>
+  <p class="tr">Kurları Ayarlar → Para Birimleri'nden girin. Dövizli bir fatura, hızlı satış veya servis parçası kaydedilirken o andaki <b>kur kaydın üzerine sabitlenir</b>. Sonradan kur değişse bile o kaydın kalan bakiyesi, maliyet kurtarma ve kâr hesabı kendi kuruyla yapılır; eski kayıtlar şaşmaz. Kaydı düzenlerseniz eski kur korunur. (Çok eski kayıtlarda sabit kur yoksa güncel kur kullanılır.)</p>
+  <p class="en">Enter rates under Settings → Currencies. When a foreign-currency invoice, quick sale or service part is saved, the <b>rate of that moment is fixed onto the record</b>. Even if the rate changes later, that record's remaining balance, cost recovery and profit use its own rate, so old records never drift. Editing a record keeps its original rate. (Very old records without a fixed rate fall back to the current rate.)</p>
+  <div class="box ex"><b class="t tr">Örnek</b><b class="t en">Example</b><span class="tr">Kur 30 iken 100 $'lık vadeli fatura = <b>3.000 ₺</b> borç. Müşteri 1.500 ₺ ödedi. Kur 36 olduktan sonra kalan hâlâ <b>1.500 ₺</b>'dir (3.600 değil).</span><span class="en">At a rate of 30, a 100 USD credit invoice = <b>3,000</b> debt. The customer paid 1,500. After the rate moves to 36 the balance is still <b>1,500</b> (not 2,100).</span></div>
+  <div class="box warn"><b class="t tr">Kur girilmemişse</b><b class="t en">If no rate is entered</b><span class="tr">Farklı para birimleri arasında dönüşüm gerekiyorsa ve kur tanımlı değilse kayıt <b>engellenir</b> ve "Kur girilmemiş…" uyarısı çıkar; tutarlar yanlışlıkla olduğu gibi toplanmaz.</span><span class="en">If a conversion between currencies is needed and no rate is defined, saving is <b>blocked</b> with a "No rate entered…" message; amounts are never added together unconverted.</span></div>
+
+  <h3 class="s tr">Diğer önemli koruma kuralları</h3><h3 class="s en">Other safeguards</h3>
+  <ul class="tr">
+    <li><b>Stok yetersizse</b> satış faturası ve hızlı satışta uyarı çıkar; isterseniz "yine de kaydet" diyebilirsiniz (stok eksiye düşer).</li>
+    <li>Kısmi tahsilatı olan <b>vadeli faturayı peşine çeviremezsiniz</b> — kasaya aynı para iki kez işlenmesin diye önce bağlı tahsilatları silin veya kalanı tahsil edin.</li>
+    <li>Kasa ekranından, Hızlı Satış kaynaklı bir kaydı sildiğinizde bağlı cari ve stok etkisi de geri alınır.</li>
+  </ul>
+  <ul class="en">
+    <li><b>If stock is insufficient</b> an invoice or quick sale warns you; you may still save (stock goes negative).</li>
+    <li>A <b>credit invoice with partial payments cannot be switched to cash</b> — delete the linked payments first or collect the remainder, so the cash box is not credited twice.</li>
+    <li>Deleting a Quick-Sale-originated entry from the Cash screen also reverses its linked account and stock effects.</li>
+  </ul>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="card" id="s3">
+  <h2><span class="n">3</span><span class="tr">Teknik Servis Takip Modülü</span><span class="en">Repair Service Tracking Module</span></h2>
+
+  <h3 class="s tr">Cihaz kabul kaydı</h3><h3 class="s en">Device intake record</h3>
+  <ol class="steps tr">
+    <li><b>Servis</b> bölümünden yeni kayıt açın; sistem otomatik bir <b>Servis Fiş No</b> (SRV-…) ve benzersiz servis barkodu verir.</li>
+    <li><b>Müşteri</b>yi cari listesinden seçin (yoksa oradan yeni cari ekleyin).</li>
+    <li><b>Cihaz</b>: tür → marka → model seçin (listeleri servis bölümündeki cihaz tür/marka/model tanımlarından yönetebilirsiniz). <b>Seri No / IMEI</b> alanını yazarak veya kamera ile okutarak doldurun.</li>
+    <li><b>Arıza beyanı</b> (müşterinin söylediği) ve <b>teknisyen tespiti</b> (sizin bulduğunuz) alanlarını ayrı ayrı yazın.</li>
+    <li>Kullanılacak <b>parçaları</b> stoktan seçin ve <b>işçilik/ücret</b> girin; <b>garanti</b> süresini belirleyin.</li>
+  </ol>
+  <ol class="steps en">
+    <li>Open a new record in <b>Service</b>; the system assigns a <b>Service Receipt No</b> (SRV-…) and a unique service barcode.</li>
+    <li>Pick the <b>customer</b> from accounts (add a new one from there if needed).</li>
+    <li><b>Device</b>: choose type → brand → model (manage the lists in the service module's device type/brand/model definitions). Fill <b>Serial No / IMEI</b> by typing or scanning with the camera.</li>
+    <li>Enter the <b>reported fault</b> (what the customer says) and the <b>technician's diagnosis</b> (what you found) separately.</li>
+    <li>Choose the <b>parts</b> from stock, enter <b>labour/fee</b> and set the <b>warranty</b>.</li>
+  </ol>
+
+  <h3 class="s tr">Ekran şifresi, PIN ve şekil deseni (Pattern Lock)</h3><h3 class="s en">Screen password, PIN and pattern lock</h3>
+  <p class="tr">Cihazı test edebilmek için müşterinin <b>ekran şifresi / PIN</b>'ini yazabilir, ya da kilit <b>şekil desenini</b> ekranda parmağınızla çizerek kaydedebilirsiniz. Desen noktası sayısı (örn. 3×3) seçilebilir; çizilen sıra numaralarla saklanır ve kayıt kartında gösterilir. Bu bilgiler hassastır: cihaz teslim edilince kaydı temizlemeyi unutmayın.</p>
+  <p class="en">To test the device you can type the customer's <b>screen password / PIN</b>, or record the lock <b>pattern</b> by drawing it with your finger. The grid size (e.g. 3×3) is selectable; the drawn order is stored as numbers and shown on the record card. This data is sensitive: remember to clear it when the device is handed back.</p>
+
+  <h3 class="s tr">Cihaz fotoğrafı</h3><h3 class="s en">Device photos</h3>
+  <p class="tr">Kameradan çekin veya galeriden seçin. Fotoğraflar telefonu doldurmasın diye otomatik <b>sıkıştırılır</b> (en fazla 1024 piksel genişlik, JPEG) ve kayıtla birlikte saklanır; karta dokunarak büyütüp inceleyebilirsiniz. Çizik, kırık gibi mevcut hasarı kabulde fotoğraflamak olası anlaşmazlıkları önler.</p>
+  <p class="en">Take a photo with the camera or pick from the gallery. To keep storage small, photos are <b>compressed automatically</b> (max 1024 px wide, JPEG) and stored with the record; tap to enlarge and inspect. Photographing existing damage (scratches, cracks) at intake avoids later disputes.</p>
+
+  <h3 class="s tr">Aşamalar ve stok / cari kuralları</h3><h3 class="s en">Statuses and stock / account rules</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Aşama</th><th class="en">Status</th><th class="tr">Stok</th><th class="en">Stock</th><th class="tr">Cari borç</th><th class="en">Account debt</th></tr></thead>
+    <tbody>
+    <tr><td><span class="pill" style="background:#64748b">Bekliyor</span></td><td class="tr">Değişmez</td><td class="en">Unchanged</td><td class="tr">Yok</td><td class="en">None</td></tr>
+    <tr><td><span class="pill" style="background:#0284c7">Arıza Tespiti Yapılıyor</span></td><td class="tr">Değişmez</td><td class="en">Unchanged</td><td class="tr">Yok</td><td class="en">None</td></tr>
+    <tr><td><span class="pill" style="background:#d97706">Parça Bekliyor</span></td><td class="tr">Değişmez</td><td class="en">Unchanged</td><td class="tr">Yok</td><td class="en">None</td></tr>
+    <tr><td><span class="pill" style="background:#7c3aed">Onay Bekliyor</span></td><td class="tr">Değişmez</td><td class="en">Unchanged</td><td class="tr">Yok</td><td class="en">None</td></tr>
+    <tr><td><span class="pill" style="background:#16a34a">Tamamlandı</span></td><td class="tr"><b>Parçalar stoktan düşer</b></td><td class="en"><b>Parts leave stock</b></td><td class="tr"><b>Servis ücreti cariye borç yazılır</b></td><td class="en"><b>Service fee is debited to the customer</b></td></tr>
+    <tr><td><span class="pill" style="background:#0d9488">Teslim Edildi</span></td><td class="tr">Aynı (zaten düşmüştür); <b>garanti bu tarihte başlar</b></td><td class="en">Same (already deducted); <b>warranty starts on this date</b></td><td class="tr">Aynı</td><td class="en">Same</td></tr>
+    <tr><td><span class="pill" style="background:#dc2626">İade</span></td><td class="tr"><b>Parçalar stoğa geri döner</b></td><td class="en"><b>Parts return to stock</b></td><td class="tr"><b>Borç silinir</b></td><td class="en"><b>Debt is removed</b></td></tr>
+    </tbody></table></div>
+  <p class="tr">Bir kaydı geri aşamaya (örn. Tamamlandı → Parça Bekliyor) alırsanız stok ve borç otomatik geri alınır; parça veya ücreti değiştirirseniz yeniden hesaplanır — mükerrer borç oluşmaz. Servis ücreti için cariye yapılan tahsilatlar kısmi olabilir.</p>
+  <p class="en">If you move a record back (e.g. Completed → Waiting for Parts) stock and debt are reversed automatically; if you change parts or fee they are recalculated — duplicate debt is not created. Payments against the service fee may be partial.</p>
+
+  <h3 class="s tr">Garanti takibi ve tekrar gelen cihazlar</h3><h3 class="s en">Warranty tracking and returning devices</h3>
+  <ul class="tr">
+    <li>Garanti seçenekleri: Yok, 1 ay, 3 ay, 6 ay, 1 yıl, 2 yıl veya <b>özel</b> (gün/ay). Süre <b>teslim tarihinden</b> itibaren işler; kartta bitiş tarihi ve kalan süre gösterilir.</li>
+    <li>Aynı <b>IMEI/Seri No</b> veya aynı müşteri ile yeni kayıt açarsanız ekranda "Bu cihaz/müşteri daha önce servise gelmiş" uyarısı ve <b>önceki kayıtların listesi</b> çıkar; garanti içinde tekrar eden arızaları böylece kolayca görürsünüz.</li>
+  </ul>
+  <ul class="en">
+    <li>Warranty options: None, 1 month, 3 months, 6 months, 1 year, 2 years or <b>custom</b> (days/months). It runs from the <b>delivery date</b>; the card shows the end date and the time left.</li>
+    <li>If you open a new record with the same <b>IMEI/Serial No</b> or customer, a "This device/customer was serviced before" notice and the <b>list of previous records</b> appear, so repeat faults within warranty are easy to spot.</li>
+  </ul>
+
+  <h3 class="s tr">Net kâr, kısmi tahsilat ve fiş</h3><h3 class="s en">Net profit, partial payment and receipts</h3>
+  <ul class="tr">
+    <li><b>Ücret</b> = parçaların satış tutarı + işçilik. <b>Maliyet</b> = parçaların alış fiyatı. <b>Net kâr</b> = ücret − maliyet.</li>
+    <li>Kâr, müşteri ödedikçe (önce maliyet kurtarılır) Kazanç raporuna yazılır — örnek yukarıda (Bölüm 2).</li>
+    <li>Servis kartındaki <b>Peşin Tahsilat / Kısmi Tahsilat / Veresiye</b> düğmeleriyle ödemeyi alırsınız (nakit, banka/havale veya POS seçimi tahsilat penceresindedir); kalan tutar kartta ve cari hesapta görünür.</li>
+    <li><b>Servis Kabul / Teslim Fişi</b>'ni karttaki yazdır düğmesiyle A4 yazıcıya veya PDF'e gönderebilirsiniz; fişte fiş no, müşteri, cihaz, arıza, ücret ve garanti bilgileri bulunur. Servis etiketi için termal yazıcıyı kullanın (Bölüm 4).</li>
+  </ul>
+  <ul class="en">
+    <li><b>Fee</b> = parts' selling price + labour. <b>Cost</b> = parts' purchase price. <b>Net profit</b> = fee − cost.</li>
+    <li>Profit reaches the Earnings report as the customer pays (cost is recovered first) — example above (Section 2).</li>
+    <li>Use the <b>Full Payment / Partial Payment / On Credit</b> buttons on the service card (cash, bank/transfer or POS is chosen in the payment window); the remainder shows on the card and in the account.</li>
+    <li>Print the <b>Service Intake / Delivery Receipt</b> with the print button on the card to an A4 printer or PDF; it carries receipt no., customer, device, fault, fee and warranty. Use the thermal printer for service labels (Section 4).</li>
+  </ul>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section class="card" id="s4">
+  <h2><span class="n">4</span><span class="tr">Benzersiz Barkod Üretici ve Etiket Yazıcısı (TSPL)</span><span class="en">Unique Barcode Generator and Label Printer (TSPL)</span></h2>
+
+  <h3 class="s tr">Benzersiz barkod üretme ve okutma</h3><h3 class="s en">Generating and scanning unique barcodes</h3>
+  <ul class="tr">
+    <li><b>Stok kartında</b> barkod alanının yanındaki <b>🔢 Üret</b> düğmesi 13 haneli (EAN-13) benzersiz bir barkod üretir. Barkodu boş bırakıp kaydederseniz uygulama kendisi üretir.</li>
+    <li>Üretilen kod, <b>tüm stok barkodlarına, IMEI/seri numaralarına ve servis kayıtlarına</b> karşı kontrol edilir; çakışma olmaz. Aynı barkodu elle girmeye çalışırsanız uyarılır.</li>
+    <li><b>Teknik Servis kabulünde</b> her kayda otomatik benzersiz servis barkodu verilir; kartta, fişte ve etikette görünür.</li>
+    <li><b>Kamera ile okutma:</b> barkod/IMEI alanlarının yanındaki <b>Tara</b> düğmesi kamerayı açar. Ana sayfadaki <b>Ürünü Tara</b> ile barkodu okutunca eşleşen ürün veya servis fişi renkli bir pencerede büyük puntolarla açılır (güvenlik için pencerede alış fiyatı gösterilmez).</li>
+  </ul>
+  <ul class="en">
+    <li>On the <b>stock card</b> the <b>🔢 Generate</b> button next to the barcode field creates a unique 13-digit (EAN-13) code. If you save with the barcode empty the app generates one itself.</li>
+    <li>The code is checked against <b>all stock barcodes, IMEI/serial numbers and service records</b>; there are no collisions. Typing a duplicate by hand triggers a warning.</li>
+    <li>In <b>Repair Service intake</b> every record gets a unique service barcode automatically; it appears on the card, receipt and label.</li>
+    <li><b>Camera scanning:</b> the <b>Scan</b> button next to barcode/IMEI fields opens the camera. With <b>Scan Product</b> on the home page the matching product or service receipt opens in a colourful large-type window (purchase price is deliberately not shown).</li>
+  </ul>
+
+  <h3 class="s tr">Termal etiket yazıcısı kurulumu (RAW TCP / Port 9100)</h3><h3 class="s en">Thermal label printer setup (RAW TCP / Port 9100)</h3>
+  <p class="tr">PalmX DXP-400 gibi (203 DPI, TSPL) Wi-Fi'lı termal etiket yazıcılar desteklenir. Yazıcıya ağ üzerinden doğrudan ham TSPL komutları gönderilir; ek sürücü gerekmez. Gönderim Android uygulaması içinden yapılır.</p>
+  <p class="en">Wi-Fi thermal label printers such as the PalmX DXP-400 (203 DPI, TSPL) are supported. Raw TSPL commands are sent straight to the printer over the network; no driver is needed. Sending is done from the Android app.</p>
+  <ol class="steps tr">
+    <li>Yazıcıyı <b>telefonla aynı Wi-Fi</b>'a bağlayın ve yazıcının IP adresini öğrenin (genelde yazıcının ağ/test çıktısında yazar).</li>
+    <li><b>Hızlı İşlemler → 🖨️ Etiket Yazıcısı</b> → ayarlarda <b>IP</b> ve <b>Port</b> (varsayılan <code>9100</code>) girin.</li>
+    <li>Etiket <b>boyutunu</b> (varsayılan 50×30 mm), etiketler arası <b>boşluğu</b> (gap) ve baskı <b>yoğunluğunu</b> yazıcınızın etiket rulosuna göre ayarlayın.</li>
+    <li><b>Türkçe karakter</b> modunu seçin: <code>CODEPAGE 857</code> (ç, ğ, ı, ö, ş, ü doğru basılır — önerilir) veya <code>ASCII</code> (Ç→C, Ş→S… sadeleştirir; eski/uyumsuz yazıcılar için).</li>
+    <li>Stok kartındaki <b>🏷️ Etiket Bas</b> veya stok listesindeki 🏷️ düğmesiyle, ya da servis kartından etiketi yazdırın; adet seçebilirsiniz.</li>
+  </ol>
+  <ol class="steps en">
+    <li>Connect the printer to the <b>same Wi-Fi as the phone</b> and find its IP address (usually on its network/test printout).</li>
+    <li><b>Quick Actions → 🖨️ Label Printer</b> → enter <b>IP</b> and <b>Port</b> (default <code>9100</code>).</li>
+    <li>Set the label <b>size</b> (default 50×30 mm), the <b>gap</b> between labels and print <b>density</b> to match your label roll.</li>
+    <li>Choose the <b>Turkish character</b> mode: <code>CODEPAGE 857</code> (ç, ğ, ı, ö, ş, ü print correctly — recommended) or <code>ASCII</code> (simplifies Ç→C, Ş→S…; for older/incompatible printers).</li>
+    <li>Print with <b>🏷️ Print Label</b> on the stock card, the 🏷️ button in the stock list, or from a service card; choose the quantity.</li>
+  </ol>
+
+  <h3 class="s tr">Etiket tasarımcısı: yazı tipi, ölçek, içerik ve TSPL şablonu</h3><h3 class="s en">Label designer: font, scale, content and TSPL template</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Özellik</th><th class="en">Feature</th><th class="tr">Ne yapar?</th><th class="en">What it does</th></tr></thead>
+    <tbody>
+    <tr><td class="tr"><b>Yazı tipi (TSPL Font)</b></td><td class="en"><b>Font (TSPL Font)</b></td><td class="tr">Font 1 (8×12, çok küçük/yoğun bilgi) · Font 2 (12×20, standart) · Font 3 (16×24, orta başlık) · Font 4 (24×32, vurgulu fiyat/isim) · Font 5 (32×48, çok büyük) · <code>ROMAN.TTF</code> (vektörel, yumuşak hatlı; yazıcı desteğine bağlı — basılmazsa Font 1–5 seçin). "Öğe başına" seçeneği her alanın kendi boyutunu korur.</td><td class="en">Font 1 (8×12, tiny/dense) · Font 2 (12×20, standard) · Font 3 (16×24, medium title) · Font 4 (24×32, emphasised price/name) · Font 5 (32×48, extra large) · <code>ROMAN.TTF</code> (vector, smooth; depends on the printer — pick Font 1–5 if it does not print). "Per item" keeps each field's own size.</td></tr>
+    <tr><td class="tr"><b>Ölçek ve kalın</b></td><td class="en"><b>Scale and bold</b></td><td class="tr">Başlık (ürün adı) ve fiyat için ayrı <b>1×/2×/3×</b> büyütme çarpanı ve kalın/vurgulu seçeneği.</td><td class="en">Separate <b>1×/2×/3×</b> scale and bold for the title (product name) and the price.</td></tr>
+    <tr><td class="tr"><b>İçerik alanları</b></td><td class="en"><b>Content fields</b></td><td class="tr">Firma adı, ürün adı, satış fiyatı, barkod (Code128/EAN-13), IMEI/seri no, tarih ve serbest <b>özel alt satır</b> tek dokunuşla açılıp kapanır; ↑ ↓ ile sıralanır, "Otomatik Diz" üstten alta hizalar. Alanlar sürükle-bırak ile de konumlandırılabilir.</td><td class="en">Company name, product name, sale price, barcode (Code128/EAN-13), IMEI/serial, date and a free <b>custom footer line</b> toggle on/off with one tap; reorder with ↑ ↓, "Auto Arrange" stacks them top to bottom. Fields can also be dragged into place.</td></tr>
+    <tr><td class="tr"><b>Canlı önizleme</b></td><td class="en"><b>Live preview</b></td><td class="tr">Yaptığınız her değişiklik önizleme kutusunda anında görünür.</td><td class="en">Every change shows instantly in the preview box.</td></tr>
+    <tr><td class="tr"><b>Gelişmiş: TSPL Şablonunu Düzenle</b></td><td class="en"><b>Advanced: Edit TSPL Template</b></td><td class="tr">Üretilen ham TSPL kodunu (<code>SIZE</code>, <code>GAP</code>, <code>DIRECTION</code>, <code>TEXT</code>, <code>BARCODE</code>, <code>PRINT</code>…) doğrudan düzenleyin. Değişkenler: <code>{URUN_ADI}</code> <code>{FIYAT}</code> <code>{BARKOD}</code> <code>{IMEI}</code> <code>{FIRMA}</code> <code>{TARIH}</code> <code>{OZEL_NOT}</code>. "Tasarımdan Üret" kodu tasarımdan yeniler; "Varsayılan Şablona Sıfırla" başa döndürür. Kutuyu işaretlerseniz o şablon basımda özel kodunuzu kullanır.</td><td class="en">Edit the generated raw TSPL (<code>SIZE</code>, <code>GAP</code>, <code>DIRECTION</code>, <code>TEXT</code>, <code>BARCODE</code>, <code>PRINT</code>…) directly. Variables: <code>{URUN_ADI}</code> <code>{FIYAT}</code> <code>{BARKOD}</code> <code>{IMEI}</code> <code>{FIRMA}</code> <code>{TARIH}</code> <code>{OZEL_NOT}</code>. "Generate from Design" refreshes the code; "Reset to Default Template" restores it. If you tick the box the template prints with your custom code.</td></tr>
+    </tbody></table></div>
+  <div class="box tip"><b class="t tr">Kayıt ve yedek</b><b class="t en">Saving and backup</b><span class="tr">Etiket ayarları ve şablonlar cihazda kalıcı saklanır ve normal yedeğe dahildir. Basımda <code>PRINT</code> satırı etiket adedine göre otomatik ayarlanır ve geçerli bir EAN-13 barkod otomatik EAN13 olarak basılır.</span><span class="en">Label settings and templates are stored permanently on the device and included in the normal backup. At print time the <code>PRINT</code> line is set to your label count and a valid EAN-13 code prints as EAN13 automatically.</span></div>
+
+  <h3 class="s tr">A4 yazıcı ile termal etiket yazıcısı farkı</h3><h3 class="s en">A4 printer vs. thermal label printer</h3>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="tr">A4 lazer / mürekkep yazıcı</th><th class="en">A4 laser / inkjet printer</th><th class="tr">Termal etiket yazıcı (TSPL)</th><th class="en">Thermal label printer (TSPL)</th></tr></thead>
+    <tbody>
+    <tr><td class="tr"><b>Ne için?</b></td><td class="en"><b>Used for</b></td><td class="tr">Raporlar, ekstre, fatura, servis kabul/teslim fişi.</td><td class="en">Reports, statements, invoices, service receipts.</td><td class="tr">Raf/ürün etiketi, barkod, IMEI ve servis etiketi.</td><td class="en">Shelf/product labels, barcodes, IMEI and service labels.</td></tr>
+    <tr><td class="tr"><b>Nasıl yazdırılır?</b></td><td class="en"><b>How</b></td><td class="tr">Ekrandaki <b>Yazdır / PDF</b> ile sistem yazdırma penceresi; PDF olarak da kaydedilir.</td><td class="en">The on-screen <b>Print / PDF</b> opens the system print dialog; can be saved as PDF.</td><td class="tr">Uygulama ham TSPL komutunu Wi-Fi ile doğrudan yazıcıya yollar (IP + 9100).</td><td class="en">The app sends raw TSPL straight to the printer over Wi-Fi (IP + 9100).</td></tr>
+    <tr><td class="tr"><b>Sürücü</b></td><td class="en"><b>Driver</b></td><td class="tr">Telefon/bilgisayarın yazdırma servisi gerekir.</td><td class="en">Needs the phone's/computer's print service.</td><td class="tr">Sürücü gerekmez; yazıcı ağda erişilebilir olmalı.</td><td class="en">No driver; the printer must be reachable on the network.</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="card" id="s5">
+  <h2><span class="n">5</span><span class="tr">Planlı Ödemeler, Çek/Senet, Yıl Sonu Kapanışı ve Sesli Hatırlatıcılar</span><span class="en">Planned Items, Cheques/Notes, Year-End Closing and Sound Reminders</span></h2>
+
+  <h3 class="s tr">Planlı ödeme / tahsilat</h3><h3 class="s en">Planned payments / collections</h3>
+  <ul class="tr">
+    <li>Ana sayfadaki hatırlatıcı kartından <b>＋ Planlı</b> ile ileri tarihli bir ödeme veya tahsilat planlayın (cari veya doğrudan kasa; istenirse aylık tekrarlı).</li>
+    <li>Vadesi gelince <b>💸 Öde / 💵 Tahsil Et</b> düğmesiyle gerçek işleme çevirin: kasa/banka ve cari o anda güncellenir ve planlı kayıt "Tamamlandı" olur. <b>Bugünkü Özet</b> de bu işlemi gösterir (geçmiş tarihli yapılan ödemeler dahil).</li>
+    <li>Planlıdan yapılan ödeme/tahsilat, cari hesapta satırın üstünde <b>📅 Planlı: …</b> etiketiyle görünür.</li>
+    <li><b>Silme tutarlılığı:</b> Bu ödemeyi cariden veya kasadan silerseniz planlı kayıt tekrar "bekleyen" olur; kasa, cari bakiye ve Bugünkü Özet eski haline döner. Tamamlanmış bir planlı kaydı Planlı listesinden silerseniz, bağlı ödeme de geri alınacağı konusunda onay sorulur.</li>
+  </ul>
+  <ul class="en">
+    <li>From the reminder card on the home page use <b>＋ Planned</b> to schedule a future payment or collection (to an account or straight to the cash box; optionally monthly-recurring).</li>
+    <li>When due, turn it into a real transaction with <b>💸 Pay / 💵 Collect</b>: cash/bank and the account update right then and the planned item becomes "Completed". <b>Today's Summary</b> shows it too (including payments made with a past date).</li>
+    <li>A payment/collection made from a planned item shows <b>📅 Planned: …</b> above its row in the customer account.</li>
+    <li><b>Delete consistency:</b> If you delete that payment from the account or the cash box the planned item returns to "pending"; cash, account balance and Today's Summary revert. Deleting a completed planned item from the list asks for confirmation because its linked payment is reversed as well.</li>
+  </ul>
+
+  <h3 class="s tr">Sesli hatırlatıcılar (bildirim / alarm)</h3><h3 class="s en">Sound reminders (notifications / alarms)</h3>
+  <p class="tr">Ödenmemiş <b>planlı ödeme/tahsilat, çek/senet ve vadeli faturalar</b> için, uygulama kapalıyken bile sesli bildirim gönderilir (yalnızca Android uygulamasında; yaklaşık 90 gün ilerisi planlanır). Zamanlar kurallarla belirlenir:</p>
+  <p class="en">For unpaid <b>planned items, cheques/notes and credit invoices</b> a sound notification is sent even when the app is closed (Android app only; about 90 days ahead are scheduled). Times are set by rules:</p>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Kural</th><th class="en">Rule</th><th class="tr">Varsayılan saatler</th><th class="en">Default times</th></tr></thead>
+    <tbody>
+    <tr><td class="tr">Vadeden <b>1 gün önce</b></td><td class="en"><b>1 day before</b> due</td><td>10:00 · 14:00</td></tr>
+    <tr><td class="tr"><b>Vade günü</b></td><td class="en"><b>Due day</b></td><td>09:30 · 12:00 · 14:30</td></tr>
+    </tbody></table></div>
+  <ul class="tr">
+    <li>Saatleri ve günleri değiştirmek için <b>Ayarlar → Vade Hatırlatmaları (Bildirim)</b>: "gün önce" alanına 0 (vade günü), 1 (1 gün önce) vb. yazın, saatleri virgülle ayırın (24 saat, örn. <code>09:30, 14:00, 17:30</code>). Kuralları ekleyip silebilir, bildirimleri tümden kapatabilirsiniz. <b>Test Bildirimi</b> düğmesi sesin çalıştığını doğrular.</li>
+    <li><b>Kilit ekranı / tam zamanlı alarm izni:</b> Android'de bildirim iznini ve "alarmlar ve hatırlatıcılar" (tam zamanlı alarm) iznini verin; telefonun pil tasarrufu uygulamayı kısıtlıyorsa Dost Cari için kısıtlamayı kaldırın. Aksi hâlde bildirimler gecikebilir.</li>
+    <li><b>Otomatik iptal:</b> Bir kayıt ödendiğinde/tahsil edildiğinde (veya silindiğinde) bildirimler yeniden hesaplanır ve o kaydın bekleyen alarmları listeden kalkar.</li>
+  </ul>
+  <ul class="en">
+    <li>To change times and days go to <b>Settings → Due Date Reminders (Notifications)</b>: type 0 (due day), 1 (one day before) etc. in "days before" and separate the times with commas (24-hour, e.g. <code>09:30, 14:00, 17:30</code>). You can add/remove rules or turn notifications off entirely. The <b>Test Notification</b> button confirms that sound works.</li>
+    <li><b>Lock-screen / exact alarm permission:</b> on Android grant the notification permission and the "alarms &amp; reminders" (exact alarm) permission; if battery saving restricts the app, remove the restriction for Dost Cari. Otherwise notifications may be late.</li>
+    <li><b>Automatic cancellation:</b> when an item is paid/collected (or deleted) reminders are recalculated and its pending alarms disappear.</li>
+  </ul>
+
+  <h3 class="s tr">Çek / Senet</h3><h3 class="s en">Cheques / Promissory notes</h3>
+  <div class="tw"><table>
+    <thead><tr><th class="tr">Durum / İşlem</th><th class="en">Status / Action</th><th class="tr">Ne olur?</th><th class="en">What happens</th></tr></thead>
+    <tbody>
+    <tr><td>📥 <span class="tr">Portföyde</span><span class="en">In portfolio</span></td><td class="tr">Çek/senet kaydı açılır; "cariye işle" kutusu işaretliyse alınan evrak cari alacağı olarak (verilen evrak borç olarak) cariye yazılır. Para henüz kasada/bankada değildir.</td><td class="en">The cheque/note record is created; if the "post to account" box is ticked a received item is posted as account credit (a given item as debit). No money in cash/bank yet.</td></tr>
+    <tr><td>✅ <span class="tr">Tahsil Edildi</span><span class="en">Collected</span></td><td class="tr">Vadesinde bankadan alınınca <b>kasa/bankaya aktarılır</b> (hesabı seçersiniz).</td><td class="en">When cleared at maturity it is <b>moved into cash/bank</b> (you pick the account).</td></tr>
+    <tr><td>🔁 <span class="tr">Ciro Et</span><span class="en">Endorse</span></td><td class="tr">Çek/senet <b>başka bir cariye devredilir</b> (ör. tedarikçiye ödeme); kasa hareketi olmaz, ilgili carilerin bakiyesi güncellenir.</td><td class="en">The cheque/note is <b>passed to another account</b> (e.g. paying a supplier); no cash movement, both accounts' balances update.</td></tr>
+    <tr><td>⛔ <span class="tr">Karşılıksız</span><span class="en">Bounced</span></td><td class="tr">Ödenmezse işaretlenir; <b>cariye yapılan işlem ters kayıtla geri alınır</b> (cirolanmışsa ciro da geri alınır) ve borç yeniden açılır.</td><td class="en">Marked when unpaid; <b>the account entry is reversed with a counter-entry</b> (an endorsement is reversed too) and the debt reopens.</td></tr>
+    </tbody></table></div>
+  <p class="tr">Vadesi yaklaşan çek/senetler ana sayfadaki hatırlatıcıda ve bildirimlerde görünür. Silerseniz, cariye işlenmişse ters kayıt atılır.</p>
+  <p class="en">Cheques/notes nearing maturity appear in the home-page reminder and in notifications. If you delete one that was posted to an account, a reversing entry is made.</p>
+
+  <h3 class="s tr">Yıl sonu kapanışı</h3><h3 class="s en">Year-end closing</h3>
+  <p class="tr">Ayarlar → <b>Yıl Sonu Kapanışı</b>, yeni yıla temiz başlamanızı sağlar.</p>
+  <p class="en">Settings → <b>Year-End Closing</b> lets you start the new year clean.</p>
+  <ol class="steps tr">
+    <li>Önce <b>tam bir yedek dosyası indirilir</b> (bunu mutlaka saklayın).</li>
+    <li>Bu yılın fatura, dekont, stok hareketi, cari hareketi ve kasa hareketi geçmişi <b>silinir</b>.</li>
+    <li><b>Korunanlar:</b> stok miktarları, cari bakiyeler ve kasa bakiyesi (her para birimi için "devir" olarak); <b>vadesi kapanmamış vadeli faturalar ve dekontlar</b> bağlı hareketleriyle yeni yıla taşınır; teknik servis kayıtları silinmez ve onların cari/stok bağlantıları ile kısmi tahsilatları taşınır, böylece kapanıştan sonra servis ücreti güncellemesi, tahsilat veya iade mükerrer borç/yanlış stok üretmez.</li>
+  </ol>
+  <ol class="steps en">
+    <li>First <b>a full backup file is downloaded</b> (keep it safe).</li>
+    <li>This year's invoice, receipt, stock-movement, account-movement and cash-movement history is <b>deleted</b>.</li>
+    <li><b>Kept:</b> stock quantities, account balances and the cash balance (per currency, as a "carry-over" entry); <b>unpaid credit invoices and receipts</b> are carried into the new year with their linked entries; repair-service records are not deleted and their account/stock links and partial payments are carried over, so a fee update, payment or return after closing does not create duplicate debt or wrong stock.</li>
+  </ol>
+  <div class="box warn"><b class="t tr">Geri alınamaz</b><b class="t en">Cannot be undone</b><span class="tr">Kapanıştan sonra eski yılın ayrıntılı hareketleri uygulamada kalmaz; yalnızca indirilen yedekte bulunur. Servis ödemelerinin kasa kayıtları devir bakiyesine katılır. İşlemden önce raporlarınızı (Kazanç, Kasa, Cari ekstreleri) PDF olarak alın.</span><span class="en">After closing, the old year's detailed movements no longer exist in the app, only in the downloaded backup. Cash entries of service payments are folded into the carry-over balance. Before closing, save your reports (Earnings, Cash, account statements) as PDF.</span></div>
+</section>
+</main>
+<footer>
+  <span class="tr">Dost Cari&amp;Muhasebe · Kullanım Kılavuzu — Verileriniz yalnızca cihazınızdadır; düzenli yedek almayı unutmayın. Bu kılavuz bilgilendirme amaçlıdır; yasal/mali danışmanlık yerine geçmez.</span>
+  <span class="en">Dost Cari&amp;Muhasebe · User Guide — Your data stays on your device only; remember to back up regularly. This guide is informational and is not legal or financial advice.</span>
+</footer>
+<script>
+function L(l){document.body.setAttribute('data-l',l);document.documentElement.lang=l;document.getElementById('bTr').className=l==='tr'?'on':'';document.getElementById('bEn').className=l==='en'?'on':'';try{localStorage.setItem('kilavuzDil',l)}catch(e){}}
+(function(){var l=null;try{l=localStorage.getItem('kilavuzDil')}catch(e){}if(!l){l=(navigator.language||'tr').toLowerCase().indexOf('tr')===0?'tr':'en'}L(l)})();
+</script>
+</body>
+</html>
